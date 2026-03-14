@@ -1,0 +1,2113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Chemistry Class 11 — Complete Study Guide</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=DM+Sans:wght@300;400;500;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #0a0a0f;
+  --bg2: #111118;
+  --bg3: #1a1a24;
+  --card: #16161f;
+  --border: rgba(255,255,255,0.08);
+  --border2: rgba(255,255,255,0.14);
+  --text: #e8e8f0;
+  --text2: #9090a8;
+  --text3: #5c5c78;
+  --accent1: #7c6af7; /* purple */
+  --accent2: #3dcfb6; /* teal */
+  --accent3: #f5a623; /* amber */
+  --accent4: #e85d75; /* coral */
+  --accent5: #4ea6f5; /* blue */
+  --green: #5ecf88;
+  --font: 'DM Sans', sans-serif;
+  --display: 'Playfair Display', serif;
+  --mono: 'JetBrains Mono', monospace;
+}
+
+* { margin:0; padding:0; box-sizing:border-box; }
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font);
+  font-size: 15px;
+  line-height: 1.7;
+  min-height: 100vh;
+}
+
+/* HEADER */
+.site-header {
+  background: linear-gradient(135deg, #0e0e1a 0%, #0a0a0f 100%);
+  border-bottom: 1px solid var(--border);
+  padding: 28px 40px 24px;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  backdrop-filter: blur(12px);
+}
+
+.header-inner {
+  max-width: 1100px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.header-left h1 {
+  font-family: var(--display);
+  font-size: 22px;
+  font-weight: 700;
+  color: #fff;
+  letter-spacing: -0.3px;
+}
+
+.header-left p {
+  font-size: 12px;
+  color: var(--text3);
+  font-weight: 400;
+  margin-top: 2px;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+}
+
+.badges {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.badge {
+  font-size: 11px;
+  font-weight: 600;
+  padding: 4px 10px;
+  border-radius: 20px;
+  letter-spacing: 0.3px;
+}
+
+.badge.ncert { background: rgba(124,106,247,0.2); color: var(--accent1); border: 1px solid rgba(124,106,247,0.3); }
+.badge.ahsec { background: rgba(61,207,182,0.2); color: var(--accent2); border: 1px solid rgba(61,207,182,0.3); }
+.badge.class { background: rgba(245,166,35,0.2); color: var(--accent3); border: 1px solid rgba(245,166,35,0.3); }
+
+/* NAV TABS */
+.nav-wrap {
+  background: var(--bg2);
+  border-bottom: 1px solid var(--border);
+  position: sticky;
+  top: 81px;
+  z-index: 99;
+}
+
+.nav-tabs {
+  max-width: 1100px;
+  margin: 0 auto;
+  display: flex;
+  overflow-x: auto;
+  scrollbar-width: none;
+  padding: 0 40px;
+  gap: 0;
+}
+
+.nav-tabs::-webkit-scrollbar { display: none; }
+
+.nav-tab {
+  padding: 14px 20px;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--text3);
+  cursor: pointer;
+  border-bottom: 2px solid transparent;
+  white-space: nowrap;
+  transition: all 0.2s;
+  user-select: none;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.nav-tab:hover { color: var(--text2); }
+.nav-tab.active { color: #fff; border-bottom-color: var(--accent1); }
+
+.nav-tab .ch-num {
+  font-size: 10px;
+  font-weight: 600;
+  background: rgba(124,106,247,0.2);
+  color: var(--accent1);
+  padding: 2px 6px;
+  border-radius: 10px;
+}
+
+.nav-tab:nth-child(2) .ch-num { background: rgba(61,207,182,0.2); color: var(--accent2); }
+.nav-tab:nth-child(3) .ch-num { background: rgba(245,166,35,0.2); color: var(--accent3); }
+.nav-tab:nth-child(4) .ch-num { background: rgba(232,93,117,0.2); color: var(--accent4); }
+
+/* MAIN */
+.main {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 40px 40px 80px;
+}
+
+/* CHAPTER PANELS */
+.chapter-panel { display: none; }
+.chapter-panel.active { display: block; }
+
+/* CHAPTER HERO */
+.chapter-hero {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 32px 36px;
+  margin-bottom: 32px;
+  position: relative;
+  overflow: hidden;
+}
+
+.chapter-hero::before {
+  content: '';
+  position: absolute;
+  top: -60px; right: -60px;
+  width: 200px; height: 200px;
+  border-radius: 50%;
+  opacity: 0.06;
+}
+
+.ch1 .chapter-hero::before { background: var(--accent1); }
+.ch2 .chapter-hero::before { background: var(--accent2); }
+.ch3 .chapter-hero::before { background: var(--accent3); }
+.ch4 .chapter-hero::before { background: var(--accent4); }
+
+.hero-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 20px;
+  margin-bottom: 20px;
+}
+
+.hero-title {
+  font-family: var(--display);
+  font-size: 32px;
+  font-weight: 900;
+  color: #fff;
+  line-height: 1.1;
+}
+
+.hero-sub {
+  font-size: 14px;
+  color: var(--text2);
+  margin-top: 6px;
+}
+
+.hero-icon {
+  font-size: 48px;
+  opacity: 0.8;
+}
+
+.quick-facts {
+  display: flex;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+.qf {
+  background: rgba(255,255,255,0.04);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 10px 16px;
+  font-size: 13px;
+}
+
+.qf span {
+  display: block;
+  font-size: 11px;
+  color: var(--text3);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  margin-bottom: 2px;
+}
+
+.qf strong {
+  font-weight: 600;
+  color: #fff;
+}
+
+/* SECTIONS */
+.section {
+  margin-bottom: 36px;
+}
+
+.section-title {
+  font-size: 18px;
+  font-weight: 600;
+  color: #fff;
+  margin-bottom: 16px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.section-title::before {
+  content: '';
+  display: inline-block;
+  width: 3px;
+  height: 20px;
+  border-radius: 2px;
+}
+
+.ch1 .section-title::before { background: var(--accent1); }
+.ch2 .section-title::before { background: var(--accent2); }
+.ch3 .section-title::before { background: var(--accent3); }
+.ch4 .section-title::before { background: var(--accent4); }
+
+/* MIND MAP */
+.mindmap-wrap {
+  background: var(--bg3);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 24px;
+  overflow-x: auto;
+}
+
+.mindmap-wrap svg {
+  display: block;
+  min-width: 660px;
+}
+
+/* CONCEPT CARDS */
+.concept-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 14px;
+}
+
+.concept-card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 18px 20px;
+  transition: border-color 0.2s;
+}
+
+.concept-card:hover { border-color: var(--border2); }
+
+.concept-card h4 {
+  font-size: 14px;
+  font-weight: 600;
+  color: #fff;
+  margin-bottom: 8px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.concept-card p {
+  font-size: 13px;
+  color: var(--text2);
+  line-height: 1.6;
+}
+
+.concept-card .formula {
+  margin-top: 10px;
+  background: var(--bg3);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 8px 12px;
+  font-family: var(--mono);
+  font-size: 12px;
+  color: var(--accent3);
+}
+
+/* TIPS BOX */
+.tips-box {
+  background: rgba(94,207,136,0.06);
+  border: 1px solid rgba(94,207,136,0.2);
+  border-radius: 12px;
+  padding: 20px 24px;
+}
+
+.tips-box h4 {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--green);
+  margin-bottom: 14px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.tips-box ul {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.tips-box ul li {
+  font-size: 13px;
+  color: var(--text2);
+  padding-left: 20px;
+  position: relative;
+}
+
+.tips-box ul li::before {
+  content: '→';
+  position: absolute;
+  left: 0;
+  color: var(--green);
+  font-weight: 600;
+}
+
+/* SHORTCUTS BOX */
+.shortcuts-box {
+  background: rgba(124,106,247,0.06);
+  border: 1px solid rgba(124,106,247,0.2);
+  border-radius: 12px;
+  padding: 20px 24px;
+  margin-top: 14px;
+}
+
+.shortcuts-box h4 {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--accent1);
+  margin-bottom: 14px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.shortcut-item {
+  display: flex;
+  gap: 12px;
+  margin-bottom: 10px;
+  align-items: flex-start;
+}
+
+.shortcut-key {
+  background: rgba(124,106,247,0.15);
+  border: 1px solid rgba(124,106,247,0.3);
+  border-radius: 6px;
+  padding: 3px 10px;
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--accent1);
+  white-space: nowrap;
+  font-family: var(--mono);
+  flex-shrink: 0;
+}
+
+.shortcut-desc {
+  font-size: 13px;
+  color: var(--text2);
+}
+
+/* Q&A SECTION */
+.qa-tabs {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 16px;
+  flex-wrap: wrap;
+}
+
+.qa-tab {
+  padding: 7px 16px;
+  border-radius: 8px;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  border: 1px solid var(--border);
+  color: var(--text3);
+  background: transparent;
+  transition: all 0.2s;
+  user-select: none;
+}
+
+.qa-tab.active-ncert { background: rgba(124,106,247,0.15); border-color: rgba(124,106,247,0.4); color: var(--accent1); }
+.qa-tab.active-ahsec { background: rgba(61,207,182,0.15); border-color: rgba(61,207,182,0.4); color: var(--accent2); }
+.qa-tab.active-1mark { background: rgba(245,166,35,0.15); border-color: rgba(245,166,35,0.4); color: var(--accent3); }
+
+.qa-list { display: none; }
+.qa-list.visible { display: block; }
+
+.qa-item {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  margin-bottom: 12px;
+  overflow: hidden;
+  transition: border-color 0.2s;
+}
+
+.qa-item:hover { border-color: var(--border2); }
+
+.qa-question {
+  padding: 16px 20px;
+  cursor: pointer;
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  user-select: none;
+}
+
+.qa-num {
+  font-size: 11px;
+  font-weight: 700;
+  padding: 3px 8px;
+  border-radius: 6px;
+  flex-shrink: 0;
+  margin-top: 1px;
+  font-family: var(--mono);
+}
+
+.ncert-q .qa-num { background: rgba(124,106,247,0.2); color: var(--accent1); }
+.ahsec-q .qa-num { background: rgba(61,207,182,0.2); color: var(--accent2); }
+.mark1-q .qa-num { background: rgba(245,166,35,0.2); color: var(--accent3); }
+
+.qa-q-text {
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--text);
+  flex: 1;
+}
+
+.qa-marks {
+  font-size: 11px;
+  color: var(--text3);
+  white-space: nowrap;
+  background: var(--bg3);
+  padding: 3px 8px;
+  border-radius: 6px;
+}
+
+.qa-toggle {
+  color: var(--text3);
+  font-size: 16px;
+  flex-shrink: 0;
+  transition: transform 0.3s;
+}
+
+.qa-item.open .qa-toggle { transform: rotate(180deg); }
+
+.qa-answer {
+  display: none;
+  padding: 0 20px 20px 20px;
+  border-top: 1px solid var(--border);
+  padding-top: 16px;
+}
+
+.qa-item.open .qa-answer { display: block; }
+
+.qa-answer p {
+  font-size: 14px;
+  color: var(--text2);
+  line-height: 1.8;
+  margin-bottom: 8px;
+}
+
+.qa-answer .formula-block {
+  background: var(--bg3);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 12px 16px;
+  font-family: var(--mono);
+  font-size: 13px;
+  color: var(--accent3);
+  margin: 10px 0;
+}
+
+.qa-answer ul {
+  padding-left: 18px;
+  color: var(--text2);
+  font-size: 14px;
+}
+
+.qa-answer ul li { margin-bottom: 4px; }
+
+.ans-label {
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  color: var(--text3);
+  margin-bottom: 8px;
+}
+
+/* TABLE */
+.chem-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+  margin: 12px 0;
+}
+
+.chem-table th {
+  background: var(--bg3);
+  color: var(--text2);
+  font-weight: 600;
+  padding: 10px 14px;
+  text-align: left;
+  border: 1px solid var(--border);
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.4px;
+}
+
+.chem-table td {
+  padding: 10px 14px;
+  border: 1px solid var(--border);
+  color: var(--text2);
+  vertical-align: top;
+}
+
+.chem-table tr:hover td { background: rgba(255,255,255,0.02); }
+
+/* ALERT BOXES */
+.alert {
+  border-radius: 10px;
+  padding: 14px 18px;
+  font-size: 13px;
+  margin: 12px 0;
+  line-height: 1.7;
+}
+
+.alert-warn {
+  background: rgba(245,166,35,0.08);
+  border: 1px solid rgba(245,166,35,0.25);
+  color: #c8a04a;
+}
+
+.alert-info {
+  background: rgba(78,166,245,0.08);
+  border: 1px solid rgba(78,166,245,0.25);
+  color: #6ab4e8;
+}
+
+.alert strong { color: inherit; font-weight: 700; }
+
+/* FORMULA SHEET */
+.formula-sheet {
+  background: var(--bg3);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 24px;
+}
+
+.formula-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--border);
+  gap: 16px;
+}
+
+.formula-row:last-child { border-bottom: none; }
+
+.formula-name {
+  font-size: 13px;
+  color: var(--text2);
+  flex: 1;
+}
+
+.formula-eq {
+  font-family: var(--mono);
+  font-size: 13px;
+  color: var(--accent3);
+  text-align: right;
+}
+
+/* MIND MAP SVG styles */
+.mm-node { cursor: default; }
+.mm-center rect { fill: var(--accent1); rx: 12; }
+.mm-branch rect { fill: var(--bg3); }
+
+/* RESPONSIVE */
+@media (max-width: 768px) {
+  .site-header { padding: 20px 20px 16px; }
+  .main { padding: 24px 20px 60px; }
+  .nav-tabs { padding: 0 20px; }
+  .hero-title { font-size: 24px; }
+  .concept-grid { grid-template-columns: 1fr; }
+  .hero-top { flex-direction: column; }
+}
+</style>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="header-inner">
+    <div class="header-left">
+      <h1>⚗️ Chemistry — Class 11 Master Guide</h1>
+      <p>NCERT + AHSEC Board • Complete Study Resource</p>
+    </div>
+    <div class="badges">
+      <span class="badge ncert">NCERT Verified</span>
+      <span class="badge ahsec">AHSEC Board PYQs</span>
+      <span class="badge class">Class XI</span>
+    </div>
+  </div>
+</header>
+
+<nav class="nav-wrap">
+  <div class="nav-tabs">
+    <div class="nav-tab active" onclick="showChapter(0)"><span class="ch-num">Ch.2</span> Atomic Structure</div>
+    <div class="nav-tab" onclick="showChapter(1)"><span class="ch-num">Ch.7</span> Chemical Equilibrium</div>
+    <div class="nav-tab" onclick="showChapter(2)"><span class="ch-num">Ch.7</span> Ionic Equilibrium</div>
+    <div class="nav-tab" onclick="showChapter(3)"><span class="ch-num">Ch.8</span> Redox Reactions</div>
+  </div>
+</nav>
+
+<main class="main">
+
+<!-- ═══════════════════════════════════════════════════
+     CHAPTER 1: ATOMIC STRUCTURE
+═══════════════════════════════════════════════════ -->
+<div class="chapter-panel ch1 active" id="panel-0">
+
+  <div class="chapter-hero">
+    <div class="hero-top">
+      <div>
+        <div class="hero-title">Atomic Structure</div>
+        <div class="hero-sub">Discovery of subatomic particles, Bohr model, quantum numbers, orbitals & electronic configuration</div>
+      </div>
+      <div class="hero-icon">⚛️</div>
+    </div>
+    <div class="quick-facts">
+      <div class="qf"><span>NCERT Chapter</span><strong>Chapter 2</strong></div>
+      <div class="qf"><span>Marks Weightage</span><strong>~8–10 Marks</strong></div>
+      <div class="qf"><span>Key Topics</span><strong>6 Major</strong></div>
+      <div class="qf"><span>Board Frequency</span><strong>Every Year</strong></div>
+    </div>
+  </div>
+
+  <!-- MIND MAP -->
+  <div class="section">
+    <div class="section-title">🗺️ Mind Map — Atomic Structure</div>
+    <div class="mindmap-wrap">
+      <svg width="100%" viewBox="0 0 680 420" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <marker id="arr1" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+            <path d="M2 1L8 5L2 9" fill="none" stroke="#7c6af7" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+          </marker>
+        </defs>
+        <!-- Center -->
+        <rect x="260" y="175" width="160" height="50" rx="12" fill="#7c6af7" opacity="0.9"/>
+        <text x="340" y="196" text-anchor="middle" fill="white" font-family="DM Sans,sans-serif" font-size="13" font-weight="700">ATOMIC</text>
+        <text x="340" y="213" text-anchor="middle" fill="white" font-family="DM Sans,sans-serif" font-size="13" font-weight="700">STRUCTURE</text>
+
+        <!-- Branch 1: Sub-atomic Particles (Top-Left) -->
+        <line x1="270" y1="180" x2="170" y2="100" stroke="#7c6af7" stroke-width="1.5" fill="none" marker-end="url(#arr1)"/>
+        <rect x="55" y="70" width="175" height="46" rx="10" fill="#1e1a3a" stroke="#7c6af7" stroke-width="1" stroke-opacity="0.5"/>
+        <text x="143" y="89" text-anchor="middle" fill="#c4bef8" font-family="DM Sans,sans-serif" font-size="12" font-weight="600">Sub-atomic Particles</text>
+        <text x="143" y="106" text-anchor="middle" fill="#8880b8" font-family="DM Sans,sans-serif" font-size="11">e⁻, p⁺, n⁰ · Cathode rays · Canal rays</text>
+
+        <!-- Branch 2: Atomic Models (Top) -->
+        <line x1="310" y1="175" x2="250" y2="95" stroke="#7c6af7" stroke-width="1.5" fill="none" marker-end="url(#arr1)"/>
+        <rect x="180" y="55" width="150" height="46" rx="10" fill="#1e1a3a" stroke="#7c6af7" stroke-width="1" stroke-opacity="0.5"/>
+        <text x="255" y="75" text-anchor="middle" fill="#c4bef8" font-family="DM Sans,sans-serif" font-size="12" font-weight="600">Atomic Models</text>
+        <text x="255" y="92" text-anchor="middle" fill="#8880b8" font-family="DM Sans,sans-serif" font-size="11">Thomson · Rutherford · Bohr</text>
+
+        <!-- Branch 3: Quantum Mechanics (Top-Right) -->
+        <line x1="400" y1="182" x2="480" y2="100" stroke="#7c6af7" stroke-width="1.5" fill="none" marker-end="url(#arr1)"/>
+        <rect x="440" y="60" width="200" height="58" rx="10" fill="#1e1a3a" stroke="#7c6af7" stroke-width="1" stroke-opacity="0.5"/>
+        <text x="540" y="80" text-anchor="middle" fill="#c4bef8" font-family="DM Sans,sans-serif" font-size="12" font-weight="600">Quantum Numbers</text>
+        <text x="540" y="97" text-anchor="middle" fill="#8880b8" font-family="DM Sans,sans-serif" font-size="11">n, l, m, s  ·  Pauli exclusion</text>
+        <text x="540" y="111" text-anchor="middle" fill="#8880b8" font-family="DM Sans,sans-serif" font-size="11">Hund's rule · Aufbau</text>
+
+        <!-- Branch 4: Wave-Particle Duality (Left) -->
+        <line x1="260" y1="200" x2="150" y2="200" stroke="#7c6af7" stroke-width="1.5" fill="none" marker-end="url(#arr1)"/>
+        <rect x="20" y="175" width="190" height="46" rx="10" fill="#1e1a3a" stroke="#7c6af7" stroke-width="1" stroke-opacity="0.5"/>
+        <text x="115" y="195" text-anchor="middle" fill="#c4bef8" font-family="DM Sans,sans-serif" font-size="12" font-weight="600">Wave-Particle Duality</text>
+        <text x="115" y="212" text-anchor="middle" fill="#8880b8" font-family="DM Sans,sans-serif" font-size="11">de Broglie · Heisenberg</text>
+
+        <!-- Branch 5: Orbitals (Right) -->
+        <line x1="420" y1="200" x2="530" y2="200" stroke="#7c6af7" stroke-width="1.5" fill="none" marker-end="url(#arr1)"/>
+        <rect x="470" y="175" width="185" height="46" rx="10" fill="#1e1a3a" stroke="#7c6af7" stroke-width="1" stroke-opacity="0.5"/>
+        <text x="563" y="195" text-anchor="middle" fill="#c4bef8" font-family="DM Sans,sans-serif" font-size="12" font-weight="600">Shapes of Orbitals</text>
+        <text x="563" y="212" text-anchor="middle" fill="#8880b8" font-family="DM Sans,sans-serif" font-size="11">s (sphere) · p (dumbbell) · d/f</text>
+
+        <!-- Branch 6: Electronic Config (Bottom-Left) -->
+        <line x1="285" y1="225" x2="175" y2="300" stroke="#7c6af7" stroke-width="1.5" fill="none" marker-end="url(#arr1)"/>
+        <rect x="30" y="280" width="205" height="46" rx="10" fill="#1e1a3a" stroke="#7c6af7" stroke-width="1" stroke-opacity="0.5"/>
+        <text x="133" y="299" text-anchor="middle" fill="#c4bef8" font-family="DM Sans,sans-serif" font-size="12" font-weight="600">Electronic Config</text>
+        <text x="133" y="316" text-anchor="middle" fill="#8880b8" font-family="DM Sans,sans-serif" font-size="11">Aufbau · (n+l) rule · Exceptions</text>
+
+        <!-- Branch 7: Spectra (Bottom) -->
+        <line x1="340" y1="225" x2="340" y2="295" stroke="#7c6af7" stroke-width="1.5" fill="none" marker-end="url(#arr1)"/>
+        <rect x="230" y="295" width="220" height="46" rx="10" fill="#1e1a3a" stroke="#7c6af7" stroke-width="1" stroke-opacity="0.5"/>
+        <text x="340" y="314" text-anchor="middle" fill="#c4bef8" font-family="DM Sans,sans-serif" font-size="12" font-weight="600">Hydrogen Spectrum</text>
+        <text x="340" y="331" text-anchor="middle" fill="#8880b8" font-family="DM Sans,sans-serif" font-size="11">Lyman·Balmer·Paschen·Brackett·Pfund</text>
+
+        <!-- Branch 8: Photoelectric (Bottom-Right) -->
+        <line x1="395" y1="222" x2="490" y2="300" stroke="#7c6af7" stroke-width="1.5" fill="none" marker-end="url(#arr1)"/>
+        <rect x="445" y="280" width="210" height="46" rx="10" fill="#1e1a3a" stroke="#7c6af7" stroke-width="1" stroke-opacity="0.5"/>
+        <text x="550" y="299" text-anchor="middle" fill="#c4bef8" font-family="DM Sans,sans-serif" font-size="12" font-weight="600">Photoelectric Effect</text>
+        <text x="550" y="316" text-anchor="middle" fill="#8880b8" font-family="DM Sans,sans-serif" font-size="11">E = hν · KE = hν − φ</text>
+
+        <!-- Rydberg box bottom -->
+        <rect x="240" y="370" width="200" height="34" rx="8" fill="rgba(124,106,247,0.12)" stroke="rgba(124,106,247,0.3)" stroke-width="1"/>
+        <text x="340" y="386" text-anchor="middle" fill="#9a94e0" font-family="JetBrains Mono,monospace" font-size="11">1/λ = R(1/n₁² − 1/n₂²)</text>
+        <text x="340" y="398" text-anchor="middle" fill="#6a6490" font-family="DM Sans,sans-serif" font-size="10">Rydberg Formula</text>
+      </svg>
+    </div>
+  </div>
+
+  <!-- KEY CONCEPTS -->
+  <div class="section">
+    <div class="section-title">📚 Key Concepts & Important Points</div>
+    <div class="concept-grid">
+      <div class="concept-card">
+        <h4>🔬 Sub-atomic Particles</h4>
+        <p><strong style="color:#fff">Electron:</strong> Discovered by J.J. Thomson (Cathode rays). Charge = −1.6×10⁻¹⁹ C, Mass = 9.11×10⁻³¹ kg.<br><strong style="color:#fff">Proton:</strong> Goldstein (Canal rays). Charge = +1.6×10⁻¹⁹ C.<br><strong style="color:#fff">Neutron:</strong> Chadwick. Neutral, mass ≈ proton.</p>
+      </div>
+      <div class="concept-card">
+        <h4>🌀 Bohr's Model (Key Postulates)</h4>
+        <p>Electrons revolve in fixed circular orbits. Energy absorbed/emitted only when electron jumps between orbits. Angular momentum = nh/2π. Explains H-spectrum lines.</p>
+        <div class="formula">Eₙ = −13.6/n² eV (for H atom)</div>
+      </div>
+      <div class="concept-card">
+        <h4>🌊 de Broglie Wavelength</h4>
+        <p>Dual nature of matter. Every moving particle has an associated wave. Explains why electrons exist in stable orbits — only integral waves fit.</p>
+        <div class="formula">λ = h/mv = h/p</div>
+      </div>
+      <div class="concept-card">
+        <h4>⚡ Heisenberg's Uncertainty Principle</h4>
+        <p>It is impossible to simultaneously determine both position and momentum of a microscopic particle with absolute accuracy. Foundation of quantum mechanics.</p>
+        <div class="formula">Δx · Δp ≥ h/4π</div>
+      </div>
+      <div class="concept-card">
+        <h4>🔢 Quantum Numbers</h4>
+        <p><strong style="color:#fff">n</strong> (principal): shell, energy<br><strong style="color:#fff">l</strong> (azimuthal): subshell, shape (0→s, 1→p, 2→d, 3→f)<br><strong style="color:#fff">m</strong> (magnetic): orientation<br><strong style="color:#fff">s</strong> (spin): +½ or −½</p>
+      </div>
+      <div class="concept-card">
+        <h4>📋 Aufbau / Filling Rules</h4>
+        <p><strong style="color:#fff">Aufbau:</strong> Fill lower energy first (n+l rule)<br><strong style="color:#fff">Pauli:</strong> No two electrons have same 4 QNs<br><strong style="color:#fff">Hund's:</strong> Max unpaired e⁻ in degenerate orbitals<br><strong style="color:#fff">Exceptions:</strong> Cr(24), Cu(29)</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- SPECTRAL SERIES TABLE -->
+  <div class="section">
+    <div class="section-title">🌈 Hydrogen Spectral Series — Quick Reference</div>
+    <table class="chem-table">
+      <thead>
+        <tr><th>Series</th><th>n₁ (lower)</th><th>n₂ (upper)</th><th>Region</th><th>Wavelength</th></tr>
+      </thead>
+      <tbody>
+        <tr><td><strong>Lyman</strong></td><td>1</td><td>2,3,4…</td><td>UV</td><td>91–122 nm</td></tr>
+        <tr><td><strong>Balmer</strong></td><td>2</td><td>3,4,5…</td><td>Visible</td><td>365–656 nm</td></tr>
+        <tr><td><strong>Paschen</strong></td><td>3</td><td>4,5,6…</td><td>Near IR</td><td>820–1875 nm</td></tr>
+        <tr><td><strong>Brackett</strong></td><td>4</td><td>5,6,7…</td><td>IR</td><td>1458–4050 nm</td></tr>
+        <tr><td><strong>Pfund</strong></td><td>5</td><td>6,7,8…</td><td>Far IR</td><td>2279–7460 nm</td></tr>
+      </tbody>
+    </table>
+    <div class="alert alert-info">💡 <strong>Trick to remember:</strong> <em>Lovely Beautiful Pandas Breed Peacefully</em> → Lyman, Balmer, Paschen, Brackett, Pfund</div>
+  </div>
+
+  <!-- TIPS & TRICKS -->
+  <div class="section">
+    <div class="section-title">🏆 Topper Tips & Shortcuts</div>
+    <div class="tips-box">
+      <h4>✅ Memory Tricks & Exam Hacks</h4>
+      <ul>
+        <li><strong>(n+l) Rule:</strong> Lower (n+l) fills first. Equal (n+l)? Lower n fills first. Order: 1s,2s,2p,3s,3p,4s,3d,4p,5s,4d,5p,6s,4f,5d,6p,7s,5f,6d,7p</li>
+        <li><strong>Subshell capacity:</strong> s=2, p=6, d=10, f=14 electrons (use 2(2l+1) formula)</li>
+        <li><strong>Orbital shapes:</strong> s=sphere(1), p=dumbbell(3 orientations), d=cloverleaf(5), f(7)</li>
+        <li><strong>Chromium (24):</strong> Expected [Ar]3d⁴4s² but actual [Ar]3d⁵4s¹ → half-filled 3d is more stable</li>
+        <li><strong>Copper (29):</strong> Expected [Ar]3d⁹4s² but actual [Ar]3d¹⁰4s¹ → fully-filled 3d is stable</li>
+        <li><strong>Heisenberg shortcut:</strong> ΔxΔp≥h/4π. In NUMERICALS: if Δp given, find Δx = h/(4πΔp)</li>
+        <li><strong>de Broglie for electron in nth orbit:</strong> 2πr = nλ (Bohr's postulate meets wave theory)</li>
+        <li><strong>AHSEC Favorite:</strong> Drawing orbital shapes, writing electronic configurations of Fe, Cu, Cr</li>
+      </ul>
+    </div>
+    <div class="shortcuts-box">
+      <h4>⚡ Formula Shortcuts</h4>
+      <div class="shortcut-item"><span class="shortcut-key">Max e⁻ in shell</span><span class="shortcut-desc">= 2n² (n = shell number)</span></div>
+      <div class="shortcut-item"><span class="shortcut-key">Orbitals in subshell</span><span class="shortcut-desc">= 2l+1 (l = azimuthal QN)</span></div>
+      <div class="shortcut-item"><span class="shortcut-key">Max e⁻ in subshell</span><span class="shortcut-desc">= 2(2l+1)</span></div>
+      <div class="shortcut-item"><span class="shortcut-key">Energy of nth orbit (H)</span><span class="shortcut-desc">Eₙ = −13.6/n² eV = −1312/n² kJ/mol</span></div>
+      <div class="shortcut-item"><span class="shortcut-key">Radius of nth orbit (H)</span><span class="shortcut-desc">rₙ = 0.529 × n² Å (Bohr radius)</span></div>
+      <div class="shortcut-item"><span class="shortcut-key">Velocity in nth orbit</span><span class="shortcut-desc">vₙ = 2.18×10⁶/n m/s</span></div>
+    </div>
+  </div>
+
+  <!-- Q&A SECTION -->
+  <div class="section">
+    <div class="section-title">📝 Questions & Answers</div>
+    <div class="qa-tabs">
+      <div class="qa-tab active-ncert" onclick="showQA('ncert1')">NCERT Textbook Q&A</div>
+      <div class="qa-tab" onclick="showQA('ahsec1')">AHSEC Board PYQs</div>
+      <div class="qa-tab" onclick="showQA('1mark1')">1–2 Mark Questions</div>
+    </div>
+
+    <!-- NCERT Q&A -->
+    <div class="qa-list visible" id="ncert1">
+
+      <div class="qa-item ncert-q" onclick="toggleQA(this)">
+        <div class="qa-question">
+          <span class="qa-num">Q2.1</span>
+          <div class="qa-q-text">(i) Calculate the number of electrons which will together weigh one gram. (ii) Calculate the mass and charge of one mole of electrons.</div>
+          <span class="qa-marks">NCERT 2.1</span>
+          <span class="qa-toggle">▼</span>
+        </div>
+        <div class="qa-answer">
+          <div class="ans-label">Answer</div>
+          <p><strong>(i)</strong> Mass of one electron = 9.11 × 10⁻³¹ kg = 9.11 × 10⁻²⁸ g</p>
+          <div class="formula-block">No. of electrons = 1 g / (9.11 × 10⁻²⁸ g) = 1.098 × 10²⁷ electrons</div>
+          <p><strong>(ii)</strong> Mass of 1 mole of electrons = Nₐ × mₑ = 6.022×10²³ × 9.11×10⁻³¹ kg</p>
+          <div class="formula-block">Mass = 5.48 × 10⁻⁴ kg = 0.000548 g<br>Charge = Nₐ × e = 6.022×10²³ × 1.6×10⁻¹⁹ C = 9.65×10⁴ C (1 Faraday)</div>
+        </div>
+      </div>
+
+      <div class="qa-item ncert-q" onclick="toggleQA(this)">
+        <div class="qa-question">
+          <span class="qa-num">Q2.5</span>
+          <div class="qa-q-text">Calculate the wavelength of an electron moving with a velocity of 2.05 × 10⁷ ms⁻¹.</div>
+          <span class="qa-marks">3 Marks</span>
+          <span class="qa-toggle">▼</span>
+        </div>
+        <div class="qa-answer">
+          <div class="ans-label">Answer — de Broglie Equation</div>
+          <p>Given: v = 2.05×10⁷ m/s, mₑ = 9.11×10⁻³¹ kg, h = 6.626×10⁻³⁴ J·s</p>
+          <div class="formula-block">λ = h/mv = (6.626×10⁻³⁴) / (9.11×10⁻³¹ × 2.05×10⁷)<br>λ = 6.626×10⁻³⁴ / 1.868×10⁻²³<br>λ = 3.55 × 10⁻¹¹ m = 35.5 pm</div>
+          <div class="alert alert-info">⚡ Topper Tip: Always write formula first, substitute values, then calculate. This earns full marks even with arithmetic errors.</div>
+        </div>
+      </div>
+
+      <div class="qa-item ncert-q" onclick="toggleQA(this)">
+        <div class="qa-question">
+          <span class="qa-num">Q2.6</span>
+          <div class="qa-q-text">The uncertainty in position of an electron (mass = 9.11×10⁻³¹ kg) is 0.01 nm. Calculate the uncertainty in its velocity.</div>
+          <span class="qa-marks">3 Marks</span>
+          <span class="qa-toggle">▼</span>
+        </div>
+        <div class="qa-answer">
+          <div class="ans-label">Answer — Heisenberg Uncertainty</div>
+          <p>Given: Δx = 0.01 nm = 0.01 × 10⁻⁹ m = 10⁻¹¹ m</p>
+          <div class="formula-block">Δx × Δp ≥ h/4π<br>Δx × m × Δv ≥ h/4π<br>Δv ≥ h/(4π × m × Δx)<br>Δv ≥ (6.626×10⁻³⁴)/(4 × 3.14 × 9.11×10⁻³¹ × 10⁻¹¹)<br>Δv ≥ 5.77 × 10⁶ m/s</div>
+        </div>
+      </div>
+
+      <div class="qa-item ncert-q" onclick="toggleQA(this)">
+        <div class="qa-question">
+          <span class="qa-num">Q2.13</span>
+          <div class="qa-q-text">What is the total number of orbitals associated with the principal quantum number n = 3? Give the designation of these orbitals.</div>
+          <span class="qa-marks">2 Marks</span>
+          <span class="qa-toggle">▼</span>
+        </div>
+        <div class="qa-answer">
+          <div class="ans-label">Answer</div>
+          <p>For n = 3: l = 0, 1, 2 (i.e., 3s, 3p, 3d)</p>
+          <div class="formula-block">Total orbitals = n² = 3² = 9<br><br>3s  → 1 orbital<br>3p  → 3 orbitals (3px, 3py, 3pz)<br>3d  → 5 orbitals (3dxy, 3dyz, 3dxz, 3dx²-y², 3dz²)<br>Total = 1 + 3 + 5 = 9 orbitals</div>
+        </div>
+      </div>
+
+      <div class="qa-item ncert-q" onclick="toggleQA(this)">
+        <div class="qa-question">
+          <span class="qa-num">Q2.18</span>
+          <div class="qa-q-text">Write the electronic configurations of Cr (24) and Cu (29) and justify why they are exceptions to the Aufbau principle.</div>
+          <span class="qa-marks">3 Marks</span>
+          <span class="qa-toggle">▼</span>
+        </div>
+        <div class="qa-answer">
+          <div class="ans-label">Answer</div>
+          <div class="formula-block">Cr (24): Expected: [Ar]3d⁴4s²  Actual: [Ar]3d⁵4s¹<br>Cu (29): Expected: [Ar]3d⁹4s²  Actual: [Ar]3d¹⁰4s¹</div>
+          <p><strong>Reason:</strong> Half-filled (3d⁵) and completely-filled (3d¹⁰) subshells have extra stability due to (1) symmetrical distribution of electrons and (2) maximum exchange energy. So one electron is promoted from 4s to 3d to achieve this stability.</p>
+          <div class="alert alert-warn">⚠️ AHSEC asks this almost every year — memorize both configurations!</div>
+        </div>
+      </div>
+
+      <div class="qa-item ncert-q" onclick="toggleQA(this)">
+        <div class="qa-question">
+          <span class="qa-num">Q2.22</span>
+          <div class="qa-q-text">What is the energy in joules, required to ionize a hydrogen atom if the electron occupies n = 5 orbit? Compare this energy with the ground state energy (n = 1).</div>
+          <span class="qa-marks">3 Marks</span>
+          <span class="qa-toggle">▼</span>
+        </div>
+        <div class="qa-answer">
+          <div class="ans-label">Answer</div>
+          <div class="formula-block">Eₙ = −13.6/n² eV<br><br>E₅ = −13.6/25 = −0.544 eV = −0.544 × 1.6×10⁻¹⁹ J = −8.72 × 10⁻²⁰ J<br><br>Ionization energy from n=5 = +8.72 × 10⁻²⁰ J<br><br>E₁ = −13.6 eV = −21.8 × 10⁻¹⁹ J<br><br>Ratio: E₁/E₅ = 21.8×10⁻¹⁹ / 0.872×10⁻¹⁹ = 25 times (= n²/1² = 25)</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- AHSEC Board PYQs -->
+    <div class="qa-list" id="ahsec1">
+      <div class="alert alert-info" style="margin-bottom:16px">📋 <strong>AHSEC Board Questions</strong> — collected from 2016–2024 board exams</div>
+
+      <div class="qa-item ahsec-q" onclick="toggleQA(this)">
+        <div class="qa-question">
+          <span class="qa-num">AHSEC 2023</span>
+          <div class="qa-q-text">State Heisenberg's uncertainty principle. An electron has a speed of 40 m/s accurate to 99.99%. Calculate the uncertainty in its position. (h = 6.626×10⁻³⁴ Js, m = 9.11×10⁻³¹ kg)</div>
+          <span class="qa-marks">3+2 Marks</span>
+          <span class="qa-toggle">▼</span>
+        </div>
+        <div class="qa-answer">
+          <div class="ans-label">Answer</div>
+          <p><strong>Statement:</strong> It is impossible to measure simultaneously the exact position and exact momentum (or velocity) of a microscopic particle. The product of uncertainties is always ≥ h/4π.</p>
+          <div class="formula-block">Δv = 40 × (0.01/100) = 0.04 m/s (0.01% uncertainty in 40 m/s)<br>Δx = h/(4π × m × Δv)<br>Δx = 6.626×10⁻³⁴ / (4 × 3.14 × 9.11×10⁻³¹ × 0.04)<br>Δx = 6.626×10⁻³⁴ / 4.563×10⁻³¹<br>Δx ≈ 1.453 × 10⁻³ m ≈ 1.45 mm</div>
+        </div>
+      </div>
+
+      <div class="qa-item ahsec-q" onclick="toggleQA(this)">
+        <div class="qa-question">
+          <span class="qa-num">AHSEC 2022</span>
+          <div class="qa-q-text">Write the electronic configurations of Fe (26), Co (27), Ni (28). How many unpaired electrons does each contain?</div>
+          <span class="qa-marks">3 Marks</span>
+          <span class="qa-toggle">▼</span>
+        </div>
+        <div class="qa-answer">
+          <div class="ans-label">Answer</div>
+          <div class="formula-block">Fe (26): [Ar] 3d⁶ 4s²  → 4 unpaired e⁻ (3d: ↑↓ ↑ ↑ ↑ ↑)<br>Co (27): [Ar] 3d⁷ 4s²  → 3 unpaired e⁻ (3d: ↑↓ ↑↓ ↑ ↑ ↑)<br>Ni (28): [Ar] 3d⁸ 4s²  → 2 unpaired e⁻ (3d: ↑↓ ↑↓ ↑↓ ↑ ↑)</div>
+          <p><strong>Drawing box diagram:</strong> Draw 5 boxes for d-orbitals, fill with Hund's rule (one up arrow each, then pair up).</p>
+        </div>
+      </div>
+
+      <div class="qa-item ahsec-q" onclick="toggleQA(this)">
+        <div class="qa-question">
+          <span class="qa-num">AHSEC 2021</span>
+          <div class="qa-q-text">Calculate the wavelength associated with an electron moving with a kinetic energy of 4.55 × 10⁻²⁵ J. (mₑ = 9.1×10⁻³¹ kg, h = 6.626×10⁻³⁴ Js)</div>
+          <span class="qa-marks">3 Marks</span>
+          <span class="qa-toggle">▼</span>
+        </div>
+        <div class="qa-answer">
+          <div class="ans-label">Answer</div>
+          <div class="formula-block">KE = ½mv²  ⟹  v = √(2×KE/m)<br>v = √(2 × 4.55×10⁻²⁵ / 9.1×10⁻³¹)<br>v = √(10⁶) = 1000 m/s<br><br>λ = h/mv = 6.626×10⁻³⁴ / (9.1×10⁻³¹ × 1000)<br>λ = 7.28 × 10⁻⁷ m = 728 nm (visible range!)</div>
+        </div>
+      </div>
+
+      <div class="qa-item ahsec-q" onclick="toggleQA(this)">
+        <div class="qa-question">
+          <span class="qa-num">AHSEC 2019</span>
+          <div class="qa-q-text">Describe Rutherford's α-particle scattering experiment. What were the observations and conclusions?</div>
+          <span class="qa-marks">5 Marks</span>
+          <span class="qa-toggle">▼</span>
+        </div>
+        <div class="qa-answer">
+          <div class="ans-label">Answer</div>
+          <p><strong>Experiment:</strong> Bombarded thin gold foil with α-particles. ZnS screen detected scattered particles.</p>
+          <p><strong>Observations:</strong></p>
+          <ul>
+            <li>Most α-particles passed straight through (undeviated)</li>
+            <li>Some were deflected by small angles</li>
+            <li>Very few (1 in 20,000) were deflected back (180°)</li>
+          </ul>
+          <p><strong>Conclusions:</strong></p>
+          <ul>
+            <li>Most of atom is empty space (most particles pass through)</li>
+            <li>Entire positive charge and most mass is concentrated in tiny, dense nucleus</li>
+            <li>Electrons revolve around nucleus in orbits</li>
+          </ul>
+          <div class="alert alert-warn">⚠️ Failure of Rutherford model: Cannot explain stability of atom (electrons should lose energy and spiral into nucleus per Maxwell's theory) and discrete spectral lines.</div>
+        </div>
+      </div>
+
+      <div class="qa-item ahsec-q" onclick="toggleQA(this)">
+        <div class="qa-question">
+          <span class="qa-num">AHSEC 2018</span>
+          <div class="qa-q-text">What are quantum numbers? Explain the significance of all four quantum numbers with examples.</div>
+          <span class="qa-marks">5 Marks</span>
+          <span class="qa-toggle">▼</span>
+        </div>
+        <div class="qa-answer">
+          <div class="ans-label">Answer</div>
+          <p>Quantum numbers are the set of 4 numbers required to completely describe the state of an electron in an atom.</p>
+          <div class="formula-block">1. Principal QN (n): n = 1,2,3,4... (shells K,L,M,N)
+   → Determines size and energy of orbital
+   
+2. Azimuthal QN (l): l = 0,1,...,(n-1)
+   → Determines shape; 0=s, 1=p, 2=d, 3=f
+   
+3. Magnetic QN (m): m = −l,...,0,...,+l  (2l+1 values)
+   → Determines orientation in space
+   
+4. Spin QN (s): s = +½ or −½
+   → Clockwise or anticlockwise spin</div>
+          <p>Example for 3d electron: n=3, l=2, m=−2/−1/0/+1/+2, s=±½</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- 1-2 Mark Q&A -->
+    <div class="qa-list" id="1mark1">
+      <div class="qa-item mark1-q" onclick="toggleQA(this)">
+        <div class="qa-question"><span class="qa-num">Q1</span><div class="qa-q-text">Who discovered the electron and by what experiment?</div><span class="qa-marks">1 Mark</span><span class="qa-toggle">▼</span></div>
+        <div class="qa-answer"><p>J.J. Thomson discovered the electron in 1897 using the Cathode Ray Tube experiment. He observed that cathode rays were deflected by electric and magnetic fields, proving they were negatively charged particles (electrons).</p></div>
+      </div>
+      <div class="qa-item mark1-q" onclick="toggleQA(this)">
+        <div class="qa-question"><span class="qa-num">Q2</span><div class="qa-q-text">What is the maximum number of electrons in n=4 shell? In 4f subshell?</div><span class="qa-marks">1 Mark</span><span class="qa-toggle">▼</span></div>
+        <div class="qa-answer"><div class="formula-block">Max e⁻ in n=4 shell = 2n² = 2×16 = 32<br>4f subshell: l=3, so 2(2l+1) = 2×7 = 14 electrons</div></div>
+      </div>
+      <div class="qa-item mark1-q" onclick="toggleQA(this)">
+        <div class="qa-question"><span class="qa-num">Q3</span><div class="qa-q-text">State Pauli's Exclusion Principle.</div><span class="qa-marks">1 Mark</span><span class="qa-toggle">▼</span></div>
+        <div class="qa-answer"><p>No two electrons in an atom can have the same set of four quantum numbers (n, l, m, s). This means an orbital can hold a maximum of 2 electrons, and they must have opposite spins (+½ and −½).</p></div>
+      </div>
+      <div class="qa-item mark1-q" onclick="toggleQA(this)">
+        <div class="qa-question"><span class="qa-num">Q4</span><div class="qa-q-text">What is the shape of s, p, and d orbitals?</div><span class="qa-marks">2 Marks</span><span class="qa-toggle">▼</span></div>
+        <div class="qa-answer"><ul><li><strong>s orbital:</strong> Spherical (3D sphere around nucleus)</li><li><strong>p orbital:</strong> Dumbbell/figure-of-8 shape. Three orientations: px, py, pz along x, y, z axes</li><li><strong>d orbital:</strong> Double dumbbell (cloverleaf) shape with 5 orientations. One (dz²) has different shape with doughnut in xy plane</li></ul></div>
+      </div>
+      <div class="qa-item mark1-q" onclick="toggleQA(this)">
+        <div class="qa-question"><span class="qa-num">Q5</span><div class="qa-q-text">Name the series of hydrogen spectrum that lies in the visible region.</div><span class="qa-marks">1 Mark</span><span class="qa-toggle">▼</span></div>
+        <div class="qa-answer"><p><strong>Balmer series</strong> lies in the visible region (400–700 nm). Transitions are from higher orbits to n=2. The prominent lines are: H-α (656 nm, red), H-β (486 nm, blue-green), H-γ (434 nm, violet).</p></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════
+     CHAPTER 2: CHEMICAL EQUILIBRIUM
+═══════════════════════════════════════════════════ -->
+<div class="chapter-panel ch2" id="panel-1">
+
+  <div class="chapter-hero">
+    <div class="hero-top">
+      <div>
+        <div class="hero-title">Chemical Equilibrium</div>
+        <div class="hero-sub">Law of mass action, equilibrium constants, Le Chatelier's principle, factors affecting equilibrium</div>
+      </div>
+      <div class="hero-icon">⚖️</div>
+    </div>
+    <div class="quick-facts">
+      <div class="qf"><span>NCERT Chapter</span><strong>Chapter 7 (Part I)</strong></div>
+      <div class="qf"><span>Marks Weightage</span><strong>~8–10 Marks</strong></div>
+      <div class="qf"><span>Key Concepts</span><strong>Kc, Kp, Q, ΔG</strong></div>
+      <div class="qf"><span>Board Frequency</span><strong>Every Year</strong></div>
+    </div>
+  </div>
+
+  <!-- MIND MAP -->
+  <div class="section">
+    <div class="section-title">🗺️ Mind Map — Chemical Equilibrium</div>
+    <div class="mindmap-wrap">
+      <svg width="100%" viewBox="0 0 680 400" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <marker id="arr2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+            <path d="M2 1L8 5L2 9" fill="none" stroke="#3dcfb6" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+          </marker>
+        </defs>
+        <!-- Center -->
+        <rect x="255" y="165" width="170" height="50" rx="12" fill="#1a5c52" stroke="#3dcfb6" stroke-width="1.5"/>
+        <text x="340" y="186" text-anchor="middle" fill="#3dcfb6" font-family="DM Sans,sans-serif" font-size="13" font-weight="700">CHEMICAL</text>
+        <text x="340" y="203" text-anchor="middle" fill="#3dcfb6" font-family="DM Sans,sans-serif" font-size="13" font-weight="700">EQUILIBRIUM</text>
+
+        <!-- Kc & Kp -->
+        <line x1="270" y1="170" x2="170" y2="95" stroke="#3dcfb6" stroke-width="1.5" fill="none" marker-end="url(#arr2)"/>
+        <rect x="40" y="60" width="195" height="50" rx="10" fill="#0d2e29" stroke="#3dcfb6" stroke-width="0.8" stroke-opacity="0.5"/>
+        <text x="138" y="79" text-anchor="middle" fill="#7de8d8" font-family="DM Sans,sans-serif" font-size="12" font-weight="600">Equilibrium Constants</text>
+        <text x="138" y="96" text-anchor="middle" fill="#4aaa9a" font-family="DM Sans,sans-serif" font-size="11">Kc (conc.) · Kp (pressure)</text>
+        <text x="138" y="108" text-anchor="middle" fill="#4aaa9a" font-family="DM Sans,sans-serif" font-size="11">Kp = Kc(RT)^Δn</text>
+
+        <!-- Law of Mass Action -->
+        <line x1="310" y1="165" x2="255" y2="95" stroke="#3dcfb6" stroke-width="1.5" fill="none" marker-end="url(#arr2)"/>
+        <rect x="155" y="55" width="195" height="50" rx="10" fill="#0d2e29" stroke="#3dcfb6" stroke-width="0.8" stroke-opacity="0.5"/>
+        <text x="253" y="76" text-anchor="middle" fill="#7de8d8" font-family="DM Sans,sans-serif" font-size="12" font-weight="600">Law of Mass Action</text>
+        <text x="253" y="93" text-anchor="middle" fill="#4aaa9a" font-family="DM Sans,sans-serif" font-size="11">Rate ∝ [A]^a[B]^b</text>
+        <text x="253" y="105" text-anchor="middle" fill="#4aaa9a" font-family="DM Sans,sans-serif" font-size="11">At eq: Kc = [C]^c[D]^d/[A]^a[B]^b</text>
+
+        <!-- Le Chatelier -->
+        <line x1="410" y1="172" x2="490" y2="95" stroke="#3dcfb6" stroke-width="1.5" fill="none" marker-end="url(#arr2)"/>
+        <rect x="445" y="55" width="210" height="50" rx="10" fill="#0d2e29" stroke="#3dcfb6" stroke-width="0.8" stroke-opacity="0.5"/>
+        <text x="550" y="76" text-anchor="middle" fill="#7de8d8" font-family="DM Sans,sans-serif" font-size="12" font-weight="600">Le Chatelier's Principle</text>
+        <text x="550" y="93" text-anchor="middle" fill="#4aaa9a" font-family="DM Sans,sans-serif" font-size="11">System opposes disturbance</text>
+        <text x="550" y="105" text-anchor="middle" fill="#4aaa9a" font-family="DM Sans,sans-serif" font-size="11">Conc·Temp·Pressure effects</text>
+
+        <!-- Reaction Quotient -->
+        <line x1="255" y1="190" x2="145" y2="190" stroke="#3dcfb6" stroke-width="1.5" fill="none" marker-end="url(#arr2)"/>
+        <rect x="20" y="165" width="185" height="50" rx="10" fill="#0d2e29" stroke="#3dcfb6" stroke-width="0.8" stroke-opacity="0.5"/>
+        <text x="113" y="184" text-anchor="middle" fill="#7de8d8" font-family="DM Sans,sans-serif" font-size="12" font-weight="600">Reaction Quotient (Q)</text>
+        <text x="113" y="201" text-anchor="middle" fill="#4aaa9a" font-family="DM Sans,sans-serif" font-size="11">Q&lt;Kc → forward, Q&gt;Kc → backward</text>
+        <text x="113" y="213" text-anchor="middle" fill="#4aaa9a" font-family="DM Sans,sans-serif" font-size="11">Q = Kc → at equilibrium</text>
+
+        <!-- Degree of Dissociation -->
+        <line x1="255" y1="208" x2="145" y2="278" stroke="#3dcfb6" stroke-width="1.5" fill="none" marker-end="url(#arr2)"/>
+        <rect x="20" y="255" width="200" height="50" rx="10" fill="#0d2e29" stroke="#3dcfb6" stroke-width="0.8" stroke-opacity="0.5"/>
+        <text x="120" y="275" text-anchor="middle" fill="#7de8d8" font-family="DM Sans,sans-serif" font-size="12" font-weight="600">Degree of Dissociation</text>
+        <text x="120" y="292" text-anchor="middle" fill="#4aaa9a" font-family="DM Sans,sans-serif" font-size="11">α = fraction dissociated (0 to 1)</text>
+        <text x="120" y="304" text-anchor="middle" fill="#4aaa9a" font-family="DM Sans,sans-serif" font-size="11">Used in ICE table calculations</text>
+
+        <!-- Haber Process -->
+        <line x1="340" y1="215" x2="340" y2="285" stroke="#3dcfb6" stroke-width="1.5" fill="none" marker-end="url(#arr2)"/>
+        <rect x="240" y="285" width="200" height="50" rx="10" fill="#0d2e29" stroke="#3dcfb6" stroke-width="0.8" stroke-opacity="0.5"/>
+        <text x="340" y="306" text-anchor="middle" fill="#7de8d8" font-family="DM Sans,sans-serif" font-size="12" font-weight="600">Industrial Applications</text>
+        <text x="340" y="323" text-anchor="middle" fill="#4aaa9a" font-family="DM Sans,sans-serif" font-size="11">Haber (NH₃) · Contact (H₂SO₄)</text>
+
+        <!-- ΔG -->
+        <line x1="425" y1="208" x2="508" y2="278" stroke="#3dcfb6" stroke-width="1.5" fill="none" marker-end="url(#arr2)"/>
+        <rect x="455" y="255" width="200" height="50" rx="10" fill="#0d2e29" stroke="#3dcfb6" stroke-width="0.8" stroke-opacity="0.5"/>
+        <text x="555" y="275" text-anchor="middle" fill="#7de8d8" font-family="DM Sans,sans-serif" font-size="12" font-weight="600">ΔG & Equilibrium</text>
+        <text x="555" y="292" text-anchor="middle" fill="#4aaa9a" font-family="DM Sans,sans-serif" font-size="11">ΔG° = −RT ln K</text>
+        <text x="555" y="304" text-anchor="middle" fill="#4aaa9a" font-family="DM Sans,sans-serif" font-size="11">ΔG = 0 at equilibrium</text>
+      </svg>
+    </div>
+  </div>
+
+  <!-- KEY CONCEPTS -->
+  <div class="section">
+    <div class="section-title">📚 Key Concepts & Formulae</div>
+    <div class="concept-grid">
+      <div class="concept-card">
+        <h4>⚖️ Dynamic Equilibrium</h4>
+        <p>At equilibrium, rate of forward reaction = rate of reverse reaction. Concentrations remain constant (not necessarily equal). Equilibrium is dynamic, not static.</p>
+      </div>
+      <div class="concept-card">
+        <h4>📐 Equilibrium Constant Kc</h4>
+        <p>For: aA + bB ⇌ cC + dD</p>
+        <div class="formula">Kc = [C]^c[D]^d / [A]^a[B]^b<br>Units depend on Δn = (c+d)−(a+b)</div>
+      </div>
+      <div class="concept-card">
+        <h4>🔗 Kp and Kc Relation</h4>
+        <p>Kp uses partial pressures; Kc uses molar concentrations. Related by ideal gas equation.</p>
+        <div class="formula">Kp = Kc(RT)^Δn<br>Δn = moles gas(products) − moles gas(reactants)</div>
+      </div>
+      <div class="concept-card">
+        <h4>🔄 Le Chatelier's Principle</h4>
+        <p>If a system at equilibrium is disturbed, it shifts to counteract the disturbance and restore a new equilibrium.</p>
+        <p>↑Conc of reactant → shift right (forward)</p>
+        <p>↑Temperature → shift in endothermic direction</p>
+        <p>↑Pressure → shift to fewer moles side</p>
+      </div>
+      <div class="concept-card">
+        <h4>📊 Reaction Quotient Q</h4>
+        <p>Q has same form as Kc but uses non-equilibrium concentrations. Predicts direction of reaction:</p>
+        <div class="formula">Q &lt; Kc → forward reaction (→)<br>Q &gt; Kc → reverse reaction (←)<br>Q = Kc → at equilibrium</div>
+      </div>
+      <div class="concept-card">
+        <h4>🏭 Haber's Process (Industrial)</h4>
+        <p>N₂(g) + 3H₂(g) ⇌ 2NH₃(g), ΔH = −92 kJ/mol</p>
+        <p>Conditions: 400–500°C, 200 atm, Fe catalyst. Compromise: low T gives high K but slow rate; high P favorable but expensive.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- LE CHATELIER TABLE -->
+  <div class="section">
+    <div class="section-title">📋 Le Chatelier's Principle — Effect Summary</div>
+    <table class="chem-table">
+      <thead>
+        <tr><th>Change</th><th>Effect on Equilibrium</th><th>Effect on Kc</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>↑ Concentration of reactant</td><td>Shifts forward (→)</td><td>No change</td></tr>
+        <tr><td>↑ Concentration of product</td><td>Shifts backward (←)</td><td>No change</td></tr>
+        <tr><td>↑ Temperature (endothermic reaction)</td><td>Shifts forward (→)</td><td>Kc increases</td></tr>
+        <tr><td>↑ Temperature (exothermic reaction)</td><td>Shifts backward (←)</td><td>Kc decreases</td></tr>
+        <tr><td>↑ Pressure (Δn>0)</td><td>Shifts backward (←)</td><td>No change</td></tr>
+        <tr><td>↑ Pressure (Δn<0)</td><td>Shifts forward (→)</td><td>No change</td></tr>
+        <tr><td>Adding inert gas at const. volume</td><td>No effect</td><td>No change</td></tr>
+        <tr><td>Adding catalyst</td><td>Equilibrium reached faster, NO shift</td><td>No change</td></tr>
+      </tbody>
+    </table>
+    <div class="alert alert-warn">⚠️ <strong>Common Exam Mistake:</strong> Catalyst NEVER changes Kc or shifts equilibrium position. It only speeds up attainment. Always state this explicitly!</div>
+  </div>
+
+  <!-- TIPS -->
+  <div class="section">
+    <div class="section-title">🏆 Topper Tips & ICE Table Method</div>
+    <div class="tips-box">
+      <h4>✅ ICE Table Method (Initial–Change–Equilibrium)</h4>
+      <ul>
+        <li><strong>Step 1:</strong> Write balanced equation, define Initial concentrations</li>
+        <li><strong>Step 2:</strong> Let Change = +x or −x for each species (use stoichiometry)</li>
+        <li><strong>Step 3:</strong> Write Equilibrium concentrations = Initial ± Change</li>
+        <li><strong>Step 4:</strong> Substitute into Kc expression, solve for x</li>
+        <li><strong>Step 5:</strong> If Kc &lt;&lt; 1 (very small), use approximation: 1−x ≈ 1 (saves quadratic!)</li>
+        <li><strong>Kp = Kc shortcut:</strong> If Δn = 0 (equal moles on both sides), Kp = Kc</li>
+        <li><strong>Log form:</strong> ΔG° = −RT ln K = −2.303 RT log K (for calculation purposes)</li>
+        <li><strong>AHSEC Favorites:</strong> Calculate Kc from given concentrations; predict direction using Q vs K</li>
+      </ul>
+    </div>
+    <div class="shortcuts-box">
+      <h4>⚡ Important Formulas</h4>
+      <div class="shortcut-item"><span class="shortcut-key">Kp vs Kc</span><span class="shortcut-desc">Kp = Kc(RT)^Δn where Δn = Σ moles gaseous products − Σ moles gaseous reactants</span></div>
+      <div class="shortcut-item"><span class="shortcut-key">ΔG & K</span><span class="shortcut-desc">ΔG° = −RT ln K (if K>1: spontaneous forward; K&lt;1: non-spontaneous forward)</span></div>
+      <div class="shortcut-item"><span class="shortcut-key">Units of Kc</span><span class="shortcut-desc">(mol/L)^Δn. If Δn=0, Kc is dimensionless</span></div>
+    </div>
+  </div>
+
+  <!-- Q&A -->
+  <div class="section">
+    <div class="section-title">📝 Questions & Answers</div>
+    <div class="qa-tabs">
+      <div class="qa-tab active-ncert" onclick="showQA('ncert2')">NCERT Q&A</div>
+      <div class="qa-tab" onclick="showQA('ahsec2')">AHSEC Board PYQs</div>
+      <div class="qa-tab" onclick="showQA('1mark2')">1–2 Mark Questions</div>
+    </div>
+
+    <div class="qa-list visible" id="ncert2">
+      <div class="qa-item ncert-q" onclick="toggleQA(this)">
+        <div class="qa-question"><span class="qa-num">Q7.1</span><div class="qa-q-text">A liquid is in equilibrium with its vapour in a sealed container at a fixed temperature. The volume of the container is suddenly increased. (a) What is the initial effect? (b) What happens as time goes on?</div><span class="qa-marks">NCERT</span><span class="qa-toggle">▼</span></div>
+        <div class="qa-answer">
+          <div class="ans-label">Answer</div>
+          <p><strong>(a) Initial effect:</strong> When volume suddenly increases, the pressure in the container decreases immediately (vapour pressure drops). The system is no longer at equilibrium — Q &lt; Kp momentarily.</p>
+          <p><strong>(b) With time:</strong> According to Le Chatelier's principle, the equilibrium shifts in the forward direction (liquid → vapour) to restore pressure. More liquid evaporates until a new equilibrium is established with same vapour pressure (Kp unchanged).</p>
+        </div>
+      </div>
+
+      <div class="qa-item ncert-q" onclick="toggleQA(this)">
+        <div class="qa-question"><span class="qa-num">Q7.11</span><div class="qa-q-text">The equilibrium constant K for the reaction N₂(g) + O₂(g) ⇌ 2NO(g) at 800K is 0.1. Calculate Kc for the reaction: NO(g) ⇌ ½N₂(g) + ½O₂(g)</div><span class="qa-marks">3 Marks</span><span class="qa-toggle">▼</span></div>
+        <div class="qa-answer">
+          <div class="ans-label">Answer</div>
+          <p>The given reaction is the reverse of the original, and multiplied by ½.</p>
+          <div class="formula-block">If A ⇌ B has K, then:
+  Reverse: B ⇌ A has K' = 1/K
+  Half reaction: ½A ⇌ ½B has K'' = K^(1/2)
+  
+For NO ⇌ ½N₂ + ½O₂:
+K' = (1/0.1)^(1/2) = (10)^(1/2) = 3.16</div>
+          <div class="alert alert-info">⚡ Key Rule: Reverse reaction → K' = 1/K. Multiply equation by n → K' = K^n</div>
+        </div>
+      </div>
+
+      <div class="qa-item ncert-q" onclick="toggleQA(this)">
+        <div class="qa-question"><span class="qa-num">Q7.16</span><div class="qa-q-text">One mole of H₂O and one mole of CO are taken in a 10L vessel and heated to 725K. At equilibrium 40% of water (by mole) had reacted with CO. Calculate Kc for the reaction: H₂O(g) + CO(g) ⇌ H₂(g) + CO₂(g)</div><span class="qa-marks">5 Marks</span><span class="qa-toggle">▼</span></div>
+        <div class="qa-answer">
+          <div class="ans-label">Answer — ICE Table Method</div>
+          <div class="formula-block">          H₂O  +  CO  ⇌  H₂  +  CO₂
+I (mol):   1       1       0       0
+C (mol): −0.4   −0.4    +0.4    +0.4
+E (mol):  0.6    0.6     0.4     0.4
+
+Volume = 10L, so concentrations:
+[H₂O] = 0.06M,  [CO] = 0.06M
+[H₂]  = 0.04M,  [CO₂] = 0.04M
+
+Kc = [H₂][CO₂]/[H₂O][CO]
+Kc = (0.04 × 0.04)/(0.06 × 0.06)
+Kc = 0.0016/0.0036 = 0.444</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="qa-list" id="ahsec2">
+      <div class="alert alert-info" style="margin-bottom:16px">📋 AHSEC Chemical Equilibrium Questions (2016–2024)</div>
+
+      <div class="qa-item ahsec-q" onclick="toggleQA(this)">
+        <div class="qa-question"><span class="qa-num">AHSEC 2024</span><div class="qa-q-text">State Le Chatelier's Principle. Predict the effect of (i) increasing pressure (ii) increasing temperature on N₂(g) + 3H₂(g) ⇌ 2NH₃(g), ΔH = −92 kJ mol⁻¹</div><span class="qa-marks">5 Marks</span><span class="qa-toggle">▼</span></div>
+        <div class="qa-answer">
+          <div class="ans-label">Answer</div>
+          <p><strong>Statement:</strong> If a system at equilibrium is subjected to a change of concentration, pressure or temperature, the equilibrium shifts in that direction which tends to undo the effect of the change.</p>
+          <p><strong>(i) Effect of increasing pressure:</strong> Δn = 2 − (1+3) = −2 (fewer moles on product side). Equilibrium shifts forward (→), producing more NH₃. ✅ Favorable for Haber process.</p>
+          <p><strong>(ii) Effect of increasing temperature:</strong> Reaction is exothermic (ΔH = −92 kJ). High temperature shifts equilibrium backward (←), forming less NH₃. Kc decreases. 🔻 Unfavorable for yield, but required for rate. Industrial compromise: 400–500°C.</p>
+        </div>
+      </div>
+
+      <div class="qa-item ahsec-q" onclick="toggleQA(this)">
+        <div class="qa-question"><span class="qa-num">AHSEC 2022</span><div class="qa-q-text">For the reaction 2SO₂(g) + O₂(g) ⇌ 2SO₃(g), Kp = 1.8×10⁻⁶ Pa⁻¹ at 700K. Find Kc. (R = 8.314 J K⁻¹ mol⁻¹)</div><span class="qa-marks">3 Marks</span><span class="qa-toggle">▼</span></div>
+        <div class="qa-answer">
+          <div class="ans-label">Answer</div>
+          <div class="formula-block">Δn = 2 − (2+1) = −1
+Kp = Kc(RT)^Δn
+Kc = Kp / (RT)^Δn = Kp × (RT)^1
+Kc = 1.8×10⁻⁶ × (8.314 × 700)
+Kc = 1.8×10⁻⁶ × 5819.8
+Kc = 1.047 × 10⁻² ≈ 0.01 Pa mol⁻¹</div>
+        </div>
+      </div>
+
+      <div class="qa-item ahsec-q" onclick="toggleQA(this)">
+        <div class="qa-question"><span class="qa-num">AHSEC 2020</span><div class="qa-q-text">Explain with example how the reaction quotient Q helps predict the direction of a reaction.</div><span class="qa-marks">3 Marks</span><span class="qa-toggle">▼</span></div>
+        <div class="qa-answer">
+          <div class="ans-label">Answer</div>
+          <p>The reaction quotient Q has the same mathematical form as Kc, but is calculated using any concentrations (not necessarily equilibrium). Comparing Q with Kc predicts direction:</p>
+          <div class="formula-block">Q &lt; Kc : Reaction proceeds forward (→) to form more products
+Q &gt; Kc : Reaction proceeds backward (←) to form more reactants  
+Q = Kc : System is at equilibrium, no net change</div>
+          <p><strong>Example:</strong> For N₂ + 3H₂ ⇌ 2NH₃, if Q = 0.5 and Kc = 2.0, then Q &lt; Kc → reaction shifts forward to produce more NH₃.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="qa-list" id="1mark2">
+      <div class="qa-item mark1-q" onclick="toggleQA(this)">
+        <div class="qa-question"><span class="qa-num">Q1</span><div class="qa-q-text">What is the unit of Kc for: 2HI(g) ⇌ H₂(g) + I₂(g)?</div><span class="qa-marks">1 Mark</span><span class="qa-toggle">▼</span></div>
+        <div class="qa-answer"><div class="formula-block">Δn = (1+1) − 2 = 0<br>Units of Kc = (mol/L)^Δn = (mol/L)^0 = dimensionless (no units)</div></div>
+      </div>
+      <div class="qa-item mark1-q" onclick="toggleQA(this)">
+        <div class="qa-question"><span class="qa-num">Q2</span><div class="qa-q-text">What is the effect of adding an inert gas at constant pressure to an equilibrium reaction involving gases?</div><span class="qa-marks">2 Marks</span><span class="qa-toggle">▼</span></div>
+        <div class="qa-answer"><p><strong>At constant pressure:</strong> Adding inert gas increases volume to maintain pressure. This effectively decreases partial pressures and concentrations of all reactants/products. Equilibrium shifts to the side with more moles of gas (if Δn ≠ 0).</p><p><strong>At constant volume:</strong> Adding inert gas has NO effect on equilibrium (partial pressures unchanged).</p></div>
+      </div>
+      <div class="qa-item mark1-q" onclick="toggleQA(this)">
+        <div class="qa-question"><span class="qa-num">Q3</span><div class="qa-q-text">What is the relationship between Kc of forward and reverse reactions?</div><span class="qa-marks">1 Mark</span><span class="qa-toggle">▼</span></div>
+        <div class="qa-answer"><div class="formula-block">If forward reaction has Kc = K<br>Then reverse reaction has Kc' = 1/K<br><br>Product: K × K' = 1</div></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════
+     CHAPTER 3: IONIC EQUILIBRIUM
+═══════════════════════════════════════════════════ -->
+<div class="chapter-panel ch3" id="panel-2">
+
+  <div class="chapter-hero">
+    <div class="hero-top">
+      <div>
+        <div class="hero-title">Ionic Equilibrium</div>
+        <div class="hero-sub">Acids & bases, pH, buffer solutions, common ion effect, solubility product, hydrolysis</div>
+      </div>
+      <div class="hero-icon">🧪</div>
+    </div>
+    <div class="quick-facts">
+      <div class="qf"><span>NCERT Chapter</span><strong>Chapter 7 (Part II)</strong></div>
+      <div class="qf"><span>Marks Weightage</span><strong>~8–10 Marks</strong></div>
+      <div class="qf"><span>Key Topics</span><strong>pH, Ka, Kb, Ksp, Kw</strong></div>
+      <div class="qf"><span>Board Frequency</span><strong>Every Year</strong></div>
+    </div>
+  </div>
+
+  <!-- MIND MAP -->
+  <div class="section">
+    <div class="section-title">🗺️ Mind Map — Ionic Equilibrium</div>
+    <div class="mindmap-wrap">
+      <svg width="100%" viewBox="0 0 680 420" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <marker id="arr3" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+            <path d="M2 1L8 5L2 9" fill="none" stroke="#f5a623" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+          </marker>
+        </defs>
+        <!-- Center -->
+        <rect x="255" y="168" width="170" height="50" rx="12" fill="#3d2a05" stroke="#f5a623" stroke-width="1.5"/>
+        <text x="340" y="190" text-anchor="middle" fill="#f5a623" font-family="DM Sans,sans-serif" font-size="13" font-weight="700">IONIC</text>
+        <text x="340" y="207" text-anchor="middle" fill="#f5a623" font-family="DM Sans,sans-serif" font-size="13" font-weight="700">EQUILIBRIUM</text>
+
+        <line x1="270" y1="172" x2="168" y2="100" stroke="#f5a623" stroke-width="1.5" fill="none" marker-end="url(#arr3)"/>
+        <rect x="40" y="62" width="190" height="52" rx="10" fill="#1e1505" stroke="#f5a623" stroke-width="0.8" stroke-opacity="0.5"/>
+        <text x="135" y="82" text-anchor="middle" fill="#f0c060" font-family="DM Sans,sans-serif" font-size="12" font-weight="600">Acids & Bases Theories</text>
+        <text x="135" y="99" text-anchor="middle" fill="#a07840" font-family="DM Sans,sans-serif" font-size="11">Arrhenius · Brønsted-Lowry</text>
+        <text x="135" y="112" text-anchor="middle" fill="#a07840" font-family="DM Sans,sans-serif" font-size="11">Lewis (electron pair)</text>
+
+        <line x1="310" y1="168" x2="255" y2="98" stroke="#f5a623" stroke-width="1.5" fill="none" marker-end="url(#arr3)"/>
+        <rect x="165" y="58" width="165" height="52" rx="10" fill="#1e1505" stroke="#f5a623" stroke-width="0.8" stroke-opacity="0.5"/>
+        <text x="248" y="78" text-anchor="middle" fill="#f0c060" font-family="DM Sans,sans-serif" font-size="12" font-weight="600">pH Scale & Kw</text>
+        <text x="248" y="95" text-anchor="middle" fill="#a07840" font-family="DM Sans,sans-serif" font-size="11">pH = −log[H⁺]</text>
+        <text x="248" y="108" text-anchor="middle" fill="#a07840" font-family="DM Sans,sans-serif" font-size="11">Kw = [H⁺][OH⁻] = 10⁻¹⁴</text>
+
+        <line x1="410" y1="175" x2="490" y2="100" stroke="#f5a623" stroke-width="1.5" fill="none" marker-end="url(#arr3)"/>
+        <rect x="448" y="60" width="200" height="52" rx="10" fill="#1e1505" stroke="#f5a623" stroke-width="0.8" stroke-opacity="0.5"/>
+        <text x="548" y="80" text-anchor="middle" fill="#f0c060" font-family="DM Sans,sans-serif" font-size="12" font-weight="600">Ka, Kb, pKa, pKb</text>
+        <text x="548" y="97" text-anchor="middle" fill="#a07840" font-family="DM Sans,sans-serif" font-size="11">Degree of ionisation</text>
+        <text x="548" y="110" text-anchor="middle" fill="#a07840" font-family="DM Sans,sans-serif" font-size="11">Ka × Kb = Kw (conjugate)</text>
+
+        <line x1="255" y1="192" x2="148" y2="192" stroke="#f5a623" stroke-width="1.5" fill="none" marker-end="url(#arr3)"/>
+        <rect x="20" y="165" width="185" height="52" rx="10" fill="#1e1505" stroke="#f5a623" stroke-width="0.8" stroke-opacity="0.5"/>
+        <text x="113" y="185" text-anchor="middle" fill="#f0c060" font-family="DM Sans,sans-serif" font-size="12" font-weight="600">Buffer Solutions</text>
+        <text x="113" y="202" text-anchor="middle" fill="#a07840" font-family="DM Sans,sans-serif" font-size="11">Henderson-Hasselbalch</text>
+        <text x="113" y="215" text-anchor="middle" fill="#a07840" font-family="DM Sans,sans-serif" font-size="11">pH = pKa + log([A⁻]/[HA])</text>
+
+        <line x1="425" y1="192" x2="512" y2="192" stroke="#f5a623" stroke-width="1.5" fill="none" marker-end="url(#arr3)"/>
+        <rect x="460" y="165" width="195" height="52" rx="10" fill="#1e1505" stroke="#f5a623" stroke-width="0.8" stroke-opacity="0.5"/>
+        <text x="558" y="185" text-anchor="middle" fill="#f0c060" font-family="DM Sans,sans-serif" font-size="12" font-weight="600">Solubility Product (Ksp)</text>
+        <text x="558" y="202" text-anchor="middle" fill="#a07840" font-family="DM Sans,sans-serif" font-size="11">Ksp = [Aⁿ⁺]^a[Bⁿ⁻]^b</text>
+        <text x="558" y="215" text-anchor="middle" fill="#a07840" font-family="DM Sans,sans-serif" font-size="11">IP &gt; Ksp → precipitate</text>
+
+        <line x1="285" y1="218" x2="185" y2="295" stroke="#f5a623" stroke-width="1.5" fill="none" marker-end="url(#arr3)"/>
+        <rect x="30" y="272" width="200" height="52" rx="10" fill="#1e1505" stroke="#f5a623" stroke-width="0.8" stroke-opacity="0.5"/>
+        <text x="130" y="292" text-anchor="middle" fill="#f0c060" font-family="DM Sans,sans-serif" font-size="12" font-weight="600">Common Ion Effect</text>
+        <text x="130" y="309" text-anchor="middle" fill="#a07840" font-family="DM Sans,sans-serif" font-size="11">Suppresses ionisation</text>
+        <text x="130" y="321" text-anchor="middle" fill="#a07840" font-family="DM Sans,sans-serif" font-size="11">Le Chatelier applied to ions</text>
+
+        <line x1="340" y1="218" x2="340" y2="290" stroke="#f5a623" stroke-width="1.5" fill="none" marker-end="url(#arr3)"/>
+        <rect x="245" y="290" width="190" height="52" rx="10" fill="#1e1505" stroke="#f5a623" stroke-width="0.8" stroke-opacity="0.5"/>
+        <text x="340" y="310" text-anchor="middle" fill="#f0c060" font-family="DM Sans,sans-serif" font-size="12" font-weight="600">Salt Hydrolysis</text>
+        <text x="340" y="327" text-anchor="middle" fill="#a07840" font-family="DM Sans,sans-serif" font-size="11">SA+SB: neutral | SA+WB: acidic</text>
+        <text x="340" y="339" text-anchor="middle" fill="#a07840" font-family="DM Sans,sans-serif" font-size="11">WA+SB: basic | WA+WB: depends</text>
+
+        <line x1="395" y1="215" x2="490" y2="295" stroke="#f5a623" stroke-width="1.5" fill="none" marker-end="url(#arr3)"/>
+        <rect x="450" y="272" width="200" height="52" rx="10" fill="#1e1505" stroke="#f5a623" stroke-width="0.8" stroke-opacity="0.5"/>
+        <text x="550" y="292" text-anchor="middle" fill="#f0c060" font-family="DM Sans,sans-serif" font-size="12" font-weight="600">Degree of Ionisation</text>
+        <text x="550" y="309" text-anchor="middle" fill="#a07840" font-family="DM Sans,sans-serif" font-size="11">α = √(Ka/C) (weak acid)</text>
+        <text x="550" y="321" text-anchor="middle" fill="#a07840" font-family="DM Sans,sans-serif" font-size="11">pH = ½(pKa − log C)</text>
+      </svg>
+    </div>
+  </div>
+
+  <!-- KEY CONCEPTS -->
+  <div class="section">
+    <div class="section-title">📚 Key Concepts</div>
+    <div class="concept-grid">
+      <div class="concept-card">
+        <h4>🔬 Arrhenius vs Brønsted-Lowry</h4>
+        <p><strong style="color:#fff">Arrhenius:</strong> Acid → H⁺ in water; Base → OH⁻<br><strong style="color:#fff">Brønsted-Lowry:</strong> Acid = proton donor; Base = proton acceptor. Wider scope.<br><strong style="color:#fff">Lewis:</strong> Acid = e⁻ pair acceptor; Base = e⁻ pair donor</p>
+      </div>
+      <div class="concept-card">
+        <h4>📏 pH and pOH</h4>
+        <p>pH scale: 0–14. pH &lt;7 = acidic, pH 7 = neutral, pH &gt;7 = basic. At 25°C:</p>
+        <div class="formula">pH = −log[H⁺]  |  pOH = −log[OH⁻]<br>pH + pOH = 14 (at 25°C)<br>Kw = [H⁺][OH⁻] = 10⁻¹⁴ (25°C)</div>
+      </div>
+      <div class="concept-card">
+        <h4>⚗️ Weak Acid Ionization</h4>
+        <p>HA ⇌ H⁺ + A⁻</p>
+        <div class="formula">Ka = [H⁺][A⁻]/[HA]<br>α = degree of ionisation = √(Ka/C)<br>[H⁺] = √(Ka × C)<br>pH = ½(pKa − log C)</div>
+      </div>
+      <div class="concept-card">
+        <h4>🛡️ Buffer Solutions</h4>
+        <p>Resist pH change when small amounts of acid/base added. Acidic buffer: weak acid + its salt. Basic buffer: weak base + its salt.</p>
+        <div class="formula">Henderson-Hasselbalch:<br>pH = pKa + log([A⁻]/[HA])<br>Max buffer capacity: pH = pKa (1:1 ratio)</div>
+      </div>
+      <div class="concept-card">
+        <h4>💎 Solubility Product Ksp</h4>
+        <p>For sparingly soluble salt: AgCl ⇌ Ag⁺ + Cl⁻<br>Ksp = [Ag⁺][Cl⁻]. If ionic product (IP) > Ksp → precipitation occurs.</p>
+        <div class="formula">For AₓBᵧ: Ksp = [Aⁿ⁺]ˣ [Bᵐ⁻]ʸ<br>Solubility s: Ksp = xˣ × yʸ × s^(x+y)</div>
+      </div>
+      <div class="concept-card">
+        <h4>🧂 Salt Hydrolysis</h4>
+        <p>Salt of Strong Acid + Strong Base → pH = 7 (neutral)<br>Salt of Strong Acid + Weak Base → pH &lt;7 (acidic)<br>Salt of Weak Acid + Strong Base → pH &gt;7 (basic)</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- IMPORTANT TABLE: Conjugate Pairs -->
+  <div class="section">
+    <div class="section-title">📋 Common Acids — Ka, pKa Values</div>
+    <table class="chem-table">
+      <thead>
+        <tr><th>Acid</th><th>Conjugate Base</th><th>Ka (approx.)</th><th>pKa</th><th>Strength</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>HCl (strong)</td><td>Cl⁻</td><td>Very large (~10⁷)</td><td>−7</td><td>Strong</td></tr>
+        <tr><td>H₂SO₄ (strong)</td><td>HSO₄⁻</td><td>Very large</td><td>−3</td><td>Strong</td></tr>
+        <tr><td>CH₃COOH (acetic)</td><td>CH₃COO⁻</td><td>1.8 × 10⁻⁵</td><td>4.74</td><td>Weak</td></tr>
+        <tr><td>H₂CO₃ (carbonic)</td><td>HCO₃⁻</td><td>4.3 × 10⁻⁷</td><td>6.37</td><td>Weak</td></tr>
+        <tr><td>NH₄⁺ (ammonium)</td><td>NH₃</td><td>5.6 × 10⁻¹⁰</td><td>9.25</td><td>Weak</td></tr>
+        <tr><td>HCN (hydrocyanic)</td><td>CN⁻</td><td>6.2 × 10⁻¹⁰</td><td>9.21</td><td>Weak</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- TIPS -->
+  <div class="section">
+    <div class="section-title">🏆 Topper Tips & Shortcuts</div>
+    <div class="tips-box">
+      <h4>✅ Memory Tricks</h4>
+      <ul>
+        <li><strong>pH + pOH = 14</strong> — golden rule; always valid at 25°C. pKa + pKb = 14 for conjugate pair.</li>
+        <li><strong>Strong acids/bases fully ionize:</strong> [H⁺] = concentration directly. No Ka needed.</li>
+        <li><strong>Weak acid pH shortcut:</strong> pH = ½(pKa − log C). Works only if α &lt;&lt; 1 (C &gt;&gt; Ka)</li>
+        <li><strong>Buffer trick:</strong> When [acid] = [salt], pH = pKa (useful for half-equivalence point)</li>
+        <li><strong>Ksp from solubility:</strong> If solubility = s mol/L, for AB type: Ksp = s². For AB₂ type: Ksp = 4s³</li>
+        <li><strong>Common Ion Effect:</strong> Adding NaCl to AgCl solution → [Cl⁻] increases → equilibrium shifts left → less AgCl dissolves</li>
+        <li><strong>Ka × Kb = Kw = 10⁻¹⁴</strong> for a conjugate acid-base pair at 25°C</li>
+        <li><strong>AHSEC favorites:</strong> pH calculations of weak acids, buffer preparation, Ksp problems, salt hydrolysis identification</li>
+      </ul>
+    </div>
+    <div class="shortcuts-box">
+      <h4>⚡ Formula Quick Reference</h4>
+      <div class="shortcut-item"><span class="shortcut-key">Weak acid [H⁺]</span><span class="shortcut-desc">[H⁺] = √(Ka × C) (approximation, valid when α &lt; 5%)</span></div>
+      <div class="shortcut-item"><span class="shortcut-key">Degree of dissociation</span><span class="shortcut-desc">α = √(Ka/C) → decreases with increasing concentration (Ostwald's dilution law)</span></div>
+      <div class="shortcut-item"><span class="shortcut-key">Ksp (AgCl)</span><span class="shortcut-desc">Ksp = s² = 1.8×10⁻¹⁰ → s = 1.34×10⁻⁵ mol/L</span></div>
+      <div class="shortcut-item"><span class="shortcut-key">Henderson-Hasselbalch</span><span class="shortcut-desc">pH = pKa + log([salt]/[acid]) — pOH = pKb + log([salt]/[base])</span></div>
+    </div>
+  </div>
+
+  <!-- Q&A -->
+  <div class="section">
+    <div class="section-title">📝 Questions & Answers</div>
+    <div class="qa-tabs">
+      <div class="qa-tab active-ncert" onclick="showQA('ncert3')">NCERT Q&A</div>
+      <div class="qa-tab" onclick="showQA('ahsec3')">AHSEC Board PYQs</div>
+      <div class="qa-tab" onclick="showQA('1mark3')">1–2 Mark Questions</div>
+    </div>
+
+    <div class="qa-list visible" id="ncert3">
+      <div class="qa-item ncert-q" onclick="toggleQA(this)">
+        <div class="qa-question"><span class="qa-num">Q7.30</span><div class="qa-q-text">Calculate the pH of 0.01 M acetic acid solution. Ka = 1.8 × 10⁻⁵</div><span class="qa-marks">3 Marks</span><span class="qa-toggle">▼</span></div>
+        <div class="qa-answer">
+          <div class="ans-label">Answer</div>
+          <div class="formula-block">CH₃COOH ⇌ CH₃COO⁻ + H⁺
+Ka = [H⁺]² / C  (for weak acid, if α &lt;&lt;1)
+[H⁺] = √(Ka × C) = √(1.8×10⁻⁵ × 0.01)
+[H⁺] = √(1.8×10⁻⁷) = 4.24 × 10⁻⁴ M
+
+pH = −log(4.24×10⁻⁴) = 4 − log 4.24
+pH = 4 − 0.627 = 3.37
+
+Check: α = [H⁺]/C = 4.24×10⁻⁴/0.01 = 0.0424 = 4.24% (acceptable &lt;5%)</div>
+        </div>
+      </div>
+
+      <div class="qa-item ncert-q" onclick="toggleQA(this)">
+        <div class="qa-question"><span class="qa-num">Q7.45</span><div class="qa-q-text">The molar solubility of Ag₂CrO₄ is 1.3 × 10⁻⁴ mol/L. Calculate Ksp.</div><span class="qa-marks">3 Marks</span><span class="qa-toggle">▼</span></div>
+        <div class="qa-answer">
+          <div class="ans-label">Answer</div>
+          <div class="formula-block">Ag₂CrO₄ ⇌ 2Ag⁺ + CrO₄²⁻
+
+If solubility = s mol/L:
+[Ag⁺] = 2s,  [CrO₄²⁻] = s
+
+Ksp = [Ag⁺]² [CrO₄²⁻] = (2s)² × s = 4s³
+
+s = 1.3 × 10⁻⁴ mol/L
+Ksp = 4 × (1.3×10⁻⁴)³
+Ksp = 4 × 2.197×10⁻¹² 
+Ksp = 8.79 × 10⁻¹² mol³/L³</div>
+          <div class="alert alert-warn">⚠️ For Ag₂CrO₄ (type A₂B): Ksp = 4s³ NOT s². Students often forget the stoichiometry!</div>
+        </div>
+      </div>
+
+      <div class="qa-item ncert-q" onclick="toggleQA(this)">
+        <div class="qa-question"><span class="qa-num">Q7.38</span><div class="qa-q-text">Calculate the pH of a buffer solution prepared by mixing 200 mL of 0.2M CH₃COOH + 200 mL of 0.3M CH₃COONa. pKa = 4.74</div><span class="qa-marks">3 Marks</span><span class="qa-toggle">▼</span></div>
+        <div class="qa-answer">
+          <div class="ans-label">Answer — Henderson-Hasselbalch</div>
+          <div class="formula-block">After mixing (volumes double):
+[CH₃COOH] = 0.2M × (200/400) = 0.1M
+[CH₃COO⁻] = 0.3M × (200/400) = 0.15M
+
+pH = pKa + log([A⁻]/[HA])
+pH = 4.74 + log(0.15/0.1)
+pH = 4.74 + log(1.5)
+pH = 4.74 + 0.176
+pH = 4.92</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="qa-list" id="ahsec3">
+      <div class="alert alert-info" style="margin-bottom:16px">📋 AHSEC Ionic Equilibrium Questions</div>
+
+      <div class="qa-item ahsec-q" onclick="toggleQA(this)">
+        <div class="qa-question"><span class="qa-num">AHSEC 2023</span><div class="qa-q-text">What is meant by common ion effect? Explain how it affects the solubility of BaSO₄ in (i) pure water (ii) 0.1M Na₂SO₄ solution.</div><span class="qa-marks">4 Marks</span><span class="qa-toggle">▼</span></div>
+        <div class="qa-answer">
+          <div class="ans-label">Answer</div>
+          <p><strong>Common Ion Effect:</strong> The suppression of ionization (or solubility) of a weak electrolyte by the addition of a strong electrolyte having a common ion. It is a direct application of Le Chatelier's principle.</p>
+          <p><strong>(i) In pure water:</strong></p>
+          <div class="formula-block">BaSO₄(s) ⇌ Ba²⁺(aq) + SO₄²⁻(aq)
+Ksp = [Ba²⁺][SO₄²⁻] = s²
+Ksp = 1.1×10⁻¹⁰ → s = 1.05×10⁻⁵ mol/L</div>
+          <p><strong>(ii) In 0.1M Na₂SO₄:</strong></p>
+          <div class="formula-block">Na₂SO₄ → 2Na⁺ + SO₄²⁻ (fully ionised)
+[SO₄²⁻] initial = 0.1M (common ion)
+
+Ksp = [Ba²⁺][SO₄²⁻] = s'(0.1 + s') ≈ 0.1s'
+s' = Ksp/0.1 = 1.1×10⁻¹⁰/0.1 = 1.1×10⁻⁹ mol/L
+
+Solubility is ~10,000 times less than in pure water!</div>
+        </div>
+      </div>
+
+      <div class="qa-item ahsec-q" onclick="toggleQA(this)">
+        <div class="qa-question"><span class="qa-num">AHSEC 2022</span><div class="qa-q-text">Distinguish between strong and weak electrolytes with examples. Define degree of ionisation. How does dilution affect degree of ionisation of a weak acid?</div><span class="qa-marks">4 Marks</span><span class="qa-toggle">▼</span></div>
+        <div class="qa-answer">
+          <div class="ans-label">Answer</div>
+          <table class="chem-table"><thead><tr><th>Property</th><th>Strong Electrolyte</th><th>Weak Electrolyte</th></tr></thead><tbody><tr><td>Ionisation</td><td>Complete (100%)</td><td>Partial (&lt;100%)</td></tr><tr><td>Examples</td><td>NaCl, HCl, NaOH</td><td>CH₃COOH, NH₄OH, H₂CO₃</td></tr><tr><td>Conductance</td><td>High</td><td>Low</td></tr></tbody></table>
+          <p><strong>Degree of ionisation (α):</strong> Fraction of total molecules that undergo ionisation at equilibrium. α = moles ionised / total moles initially taken.</p>
+          <div class="formula-block">Ostwald's Dilution Law: α = √(Ka/C)
+As C decreases (dilution increases), α increases.
+∴ Dilution increases degree of ionisation of weak acid.</div>
+        </div>
+      </div>
+
+      <div class="qa-item ahsec-q" onclick="toggleQA(this)">
+        <div class="qa-question"><span class="qa-num">AHSEC 2021</span><div class="qa-q-text">What is a buffer solution? How does a buffer resist change in pH? Give the Henderson-Hasselbalch equation for an acidic buffer.</div><span class="qa-marks">5 Marks</span><span class="qa-toggle">▼</span></div>
+        <div class="qa-answer">
+          <div class="ans-label">Answer</div>
+          <p><strong>Buffer Solution:</strong> A solution that resists change in pH when small amounts of acid or base are added. Acidic buffer = weak acid + its conjugate base salt. Basic buffer = weak base + its conjugate acid salt.</p>
+          <p><strong>How buffer works (e.g., CH₃COOH/CH₃COONa):</strong></p>
+          <ul>
+            <li>When H⁺ added: CH₃COO⁻ + H⁺ → CH₃COOH (base component neutralizes)</li>
+            <li>When OH⁻ added: CH₃COOH + OH⁻ → CH₃COO⁻ + H₂O (acid component neutralizes)</li>
+          </ul>
+          <div class="formula-block">Henderson-Hasselbalch Equation:
+pH = pKa + log([A⁻]/[HA])
+pH = pKa + log([salt]/[acid])
+
+Buffer range: pH = pKa ± 1
+Maximum buffer capacity: when [A⁻] = [HA], so pH = pKa</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="qa-list" id="1mark3">
+      <div class="qa-item mark1-q" onclick="toggleQA(this)">
+        <div class="qa-question"><span class="qa-num">Q1</span><div class="qa-q-text">Calculate pH of 0.001M HCl solution.</div><span class="qa-marks">1 Mark</span><span class="qa-toggle">▼</span></div>
+        <div class="qa-answer"><div class="formula-block">HCl is a strong acid → completely ionised<br>[H⁺] = 0.001M = 10⁻³ M<br>pH = −log(10⁻³) = 3</div></div>
+      </div>
+      <div class="qa-item mark1-q" onclick="toggleQA(this)">
+        <div class="qa-question"><span class="qa-num">Q2</span><div class="qa-q-text">What happens to pH when a buffer solution is diluted?</div><span class="qa-marks">1 Mark</span><span class="qa-toggle">▼</span></div>
+        <div class="qa-answer"><p>pH of a buffer solution does NOT change significantly on dilution, because the ratio [A⁻]/[HA] remains constant on dilution (both are diluted equally). This is the defining property of a buffer.</p></div>
+      </div>
+      <div class="qa-item mark1-q" onclick="toggleQA(this)">
+        <div class="qa-question"><span class="qa-num">Q3</span><div class="qa-q-text">Identify whether the following salts are acidic, basic or neutral: (i) NaCl (ii) NH₄Cl (iii) CH₃COONa (iv) CH₃COONH₄</div><span class="qa-marks">2 Marks</span><span class="qa-toggle">▼</span></div>
+        <div class="qa-answer">
+          <ul>
+            <li><strong>NaCl:</strong> SA + SB → Neutral (pH = 7)</li>
+            <li><strong>NH₄Cl:</strong> SA + WB → Acidic (pH &lt;7)</li>
+            <li><strong>CH₃COONa:</strong> WA + SB → Basic (pH &gt;7)</li>
+            <li><strong>CH₃COONH₄:</strong> WA + WB → Depends on Ka vs Kb. Since Ka(CH₃COOH) ≈ Kb(NH₃), pH ≈ 7 (nearly neutral)</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════
+     CHAPTER 4: REDOX REACTIONS
+═══════════════════════════════════════════════════ -->
+<div class="chapter-panel ch4" id="panel-3">
+
+  <div class="chapter-hero">
+    <div class="hero-top">
+      <div>
+        <div class="hero-title">Redox Reactions</div>
+        <div class="hero-sub">Oxidation states, oxidizing/reducing agents, balancing equations by ion-electron and oxidation number methods</div>
+      </div>
+      <div class="hero-icon">⚡</div>
+    </div>
+    <div class="quick-facts">
+      <div class="qf"><span>NCERT Chapter</span><strong>Chapter 8</strong></div>
+      <div class="qf"><span>Marks Weightage</span><strong>~7–9 Marks</strong></div>
+      <div class="qf"><span>Key Skills</span><strong>Balancing Equations</strong></div>
+      <div class="qf"><span>Board Frequency</span><strong>Every Year</strong></div>
+    </div>
+  </div>
+
+  <!-- MIND MAP -->
+  <div class="section">
+    <div class="section-title">🗺️ Mind Map — Redox Reactions</div>
+    <div class="mindmap-wrap">
+      <svg width="100%" viewBox="0 0 680 400" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <marker id="arr4" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+            <path d="M2 1L8 5L2 9" fill="none" stroke="#e85d75" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+          </marker>
+        </defs>
+        <!-- Center -->
+        <rect x="258" y="165" width="164" height="52" rx="12" fill="#3a0d18" stroke="#e85d75" stroke-width="1.5"/>
+        <text x="340" y="186" text-anchor="middle" fill="#e85d75" font-family="DM Sans,sans-serif" font-size="13" font-weight="700">REDOX</text>
+        <text x="340" y="203" text-anchor="middle" fill="#e85d75" font-family="DM Sans,sans-serif" font-size="13" font-weight="700">REACTIONS</text>
+
+        <line x1="270" y1="170" x2="160" y2="98" stroke="#e85d75" stroke-width="1.5" fill="none" marker-end="url(#arr4)"/>
+        <rect x="25" y="65" width="200" height="52" rx="10" fill="#200810" stroke="#e85d75" stroke-width="0.8" stroke-opacity="0.5"/>
+        <text x="125" y="85" text-anchor="middle" fill="#f0a0b0" font-family="DM Sans,sans-serif" font-size="12" font-weight="600">Oxidation & Reduction</text>
+        <text x="125" y="102" text-anchor="middle" fill="#904058" font-family="DM Sans,sans-serif" font-size="11">LEO (loss e⁻) = Oxidation</text>
+        <text x="125" y="114" text-anchor="middle" fill="#904058" font-family="DM Sans,sans-serif" font-size="11">GER (gain e⁻) = Reduction</text>
+
+        <line x1="310" y1="165" x2="250" y2="95" stroke="#e85d75" stroke-width="1.5" fill="none" marker-end="url(#arr4)"/>
+        <rect x="160" y="55" width="195" height="52" rx="10" fill="#200810" stroke="#e85d75" stroke-width="0.8" stroke-opacity="0.5"/>
+        <text x="258" y="75" text-anchor="middle" fill="#f0a0b0" font-family="DM Sans,sans-serif" font-size="12" font-weight="600">Oxidation Number Rules</text>
+        <text x="258" y="92" text-anchor="middle" fill="#904058" font-family="DM Sans,sans-serif" font-size="11">7 key rules (F, O, H, metals…)</text>
+        <text x="258" y="105" text-anchor="middle" fill="#904058" font-family="DM Sans,sans-serif" font-size="11">Sum = charge of ion/molecule</text>
+
+        <line x1="410" y1="175" x2="490" y2="100" stroke="#e85d75" stroke-width="1.5" fill="none" marker-end="url(#arr4)"/>
+        <rect x="448" y="62" width="210" height="52" rx="10" fill="#200810" stroke="#e85d75" stroke-width="0.8" stroke-opacity="0.5"/>
+        <text x="553" y="82" text-anchor="middle" fill="#f0a0b0" font-family="DM Sans,sans-serif" font-size="12" font-weight="600">Oxidizing/Reducing Agents</text>
+        <text x="553" y="99" text-anchor="middle" fill="#904058" font-family="DM Sans,sans-serif" font-size="11">Oxidizing agent = gets reduced</text>
+        <text x="553" y="112" text-anchor="middle" fill="#904058" font-family="DM Sans,sans-serif" font-size="11">Reducing agent = gets oxidized</text>
+
+        <line x1="258" y1="192" x2="148" y2="192" stroke="#e85d75" stroke-width="1.5" fill="none" marker-end="url(#arr4)"/>
+        <rect x="20" y="165" width="185" height="52" rx="10" fill="#200810" stroke="#e85d75" stroke-width="0.8" stroke-opacity="0.5"/>
+        <text x="113" y="185" text-anchor="middle" fill="#f0a0b0" font-family="DM Sans,sans-serif" font-size="12" font-weight="600">Balancing — ON Method</text>
+        <text x="113" y="202" text-anchor="middle" fill="#904058" font-family="DM Sans,sans-serif" font-size="11">Equalise e⁻ gain = e⁻ loss</text>
+        <text x="113" y="215" text-anchor="middle" fill="#904058" font-family="DM Sans,sans-serif" font-size="11">Balance O (H₂O) then H (H⁺)</text>
+
+        <line x1="422" y1="192" x2="512" y2="192" stroke="#e85d75" stroke-width="1.5" fill="none" marker-end="url(#arr4)"/>
+        <rect x="460" y="165" width="200" height="52" rx="10" fill="#200810" stroke="#e85d75" stroke-width="0.8" stroke-opacity="0.5"/>
+        <text x="560" y="185" text-anchor="middle" fill="#f0a0b0" font-family="DM Sans,sans-serif" font-size="12" font-weight="600">Ion-Electron Method</text>
+        <text x="560" y="202" text-anchor="middle" fill="#904058" font-family="DM Sans,sans-serif" font-size="11">Split into half-reactions</text>
+        <text x="560" y="215" text-anchor="middle" fill="#904058" font-family="DM Sans,sans-serif" font-size="11">Balance e⁻, then combine</text>
+
+        <line x1="285" y1="217" x2="180" y2="295" stroke="#e85d75" stroke-width="1.5" fill="none" marker-end="url(#arr4)"/>
+        <rect x="30" y="268" width="200" height="52" rx="10" fill="#200810" stroke="#e85d75" stroke-width="0.8" stroke-opacity="0.5"/>
+        <text x="130" y="288" text-anchor="middle" fill="#f0a0b0" font-family="DM Sans,sans-serif" font-size="12" font-weight="600">Disproportionation</text>
+        <text x="130" y="305" text-anchor="middle" fill="#904058" font-family="DM Sans,sans-serif" font-size="11">Same element oxidized AND</text>
+        <text x="130" y="317" text-anchor="middle" fill="#904058" font-family="DM Sans,sans-serif" font-size="11">reduced simultaneously</text>
+
+        <line x1="340" y1="217" x2="340" y2="285" stroke="#e85d75" stroke-width="1.5" fill="none" marker-end="url(#arr4)"/>
+        <rect x="250" y="285" width="185" height="52" rx="10" fill="#200810" stroke="#e85d75" stroke-width="0.8" stroke-opacity="0.5"/>
+        <text x="343" y="305" text-anchor="middle" fill="#f0a0b0" font-family="DM Sans,sans-serif" font-size="12" font-weight="600">Applications</text>
+        <text x="343" y="322" text-anchor="middle" fill="#904058" font-family="DM Sans,sans-serif" font-size="11">Electrochemistry · Corrosion</text>
+        <text x="343" y="334" text-anchor="middle" fill="#904058" font-family="DM Sans,sans-serif" font-size="11">Bleaching · Photography</text>
+
+        <line x1="395" y1="215" x2="490" y2="295" stroke="#e85d75" stroke-width="1.5" fill="none" marker-end="url(#arr4)"/>
+        <rect x="454" y="268" width="200" height="52" rx="10" fill="#200810" stroke="#e85d75" stroke-width="0.8" stroke-opacity="0.5"/>
+        <text x="554" y="288" text-anchor="middle" fill="#f0a0b0" font-family="DM Sans,sans-serif" font-size="12" font-weight="600">Standard Reduction Pot.        <text x="554" y="305" text-anchor="middle" fill="#904058" font-family="DM Sans,sans-serif" font-size="11">E° cell = E°cathode − E°anode</text>
+        <text x="554" y="317" text-anchor="middle" fill="#904058" font-family="DM Sans,sans-serif" font-size="11">Spontaneous if E°cell &gt; 0</text>
+      </svg>
+    </div>
+  </div>
+
+  <!-- KEY CONCEPTS -->
+  <div class="section">
+    <div class="section-title">📚 Key Concepts & Rules</div>
+    <div class="concept-grid">
+      <div class="concept-card">
+        <h4>⚡ LEO GER Mnemonic</h4>
+        <p><strong style="color:#fff">LEO</strong> = Loss of Electrons = Oxidation (oxidising agent gets reduced)<br><strong style="color:#fff">GER</strong> = Gain of Electrons = Reduction (reducing agent gets oxidised)</p>
+        <div class="formula">Oxidation: Fe → Fe²⁺ + 2e⁻ (ON increases)<br>Reduction: Cu²⁺ + 2e⁻ → Cu (ON decreases)</div>
+      </div>
+      <div class="concept-card">
+        <h4>📋 Oxidation Number Rules</h4>
+        <p>1. Free element: ON = 0<br>2. Fluorine: always −1<br>3. Oxygen: −2 (except in peroxides: −1, OF₂: +2)<br>4. Hydrogen: +1 (except in metal hydrides: −1)<br>5. Monatomic ion: ON = charge<br>6. Sum for neutral = 0, for ion = charge</p>
+      </div>
+      <div class="concept-card">
+        <h4>🔢 Common Variable Oxidation States</h4>
+        <p>Mn: +2, +4, +7 | Cr: +2, +3, +6 | Fe: +2, +3<br>S: −2, 0, +4, +6 | N: −3, 0, +1, +2, +3, +4, +5<br>Cl: −1, 0, +1, +3, +5, +7</p>
+      </div>
+      <div class="concept-card">
+        <h4>⚗️ Disproportionation Reaction</h4>
+        <p>A single element simultaneously undergoes both oxidation and reduction in the same reaction.</p>
+        <div class="formula">Example: Cl₂ + 2NaOH → NaCl + NaOCl + H₂O<br>Cl: 0 → −1 (reduction) & 0 → +1 (oxidation)</div>
+      </div>
+      <div class="concept-card">
+        <h4>🔄 Ion-Electron (Half-Reaction) Method</h4>
+        <p>1. Split into oxidation & reduction half-reactions<br>2. Balance atoms (use H₂O for O, H⁺ for H)<br>3. Balance charges with electrons<br>4. Multiply to equalize electrons<br>5. Add half-reactions, cancel common species</p>
+      </div>
+      <div class="concept-card">
+        <h4>📊 Strong Oxidizing/Reducing Agents</h4>
+        <p><strong style="color:#fff">Strong Oxidizers:</strong> KMnO₄ (acidic: +7→+2), K₂Cr₂O₇ (+6→+3), F₂, Cl₂, HNO₃, H₂SO₄<br><strong style="color:#fff">Strong Reducers:</strong> H₂, Na, C, CO, SO₂, Fe²⁺, I⁻</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- IMPORTANT TABLE: Common Oxidation States -->
+  <div class="section">
+    <div class="section-title">📋 Important Oxidation States to Remember</div>
+    <table class="chem-table">
+      <thead>
+        <tr><th>Compound/Ion</th><th>Element</th><th>Oxidation State</th><th>Trick to Remember</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>KMnO₄</td><td>Mn</td><td>+7</td><td>K=+1, O₄=−8, ∴Mn=+7</td></tr>
+        <tr><td>K₂Cr₂O₇</td><td>Cr</td><td>+6</td><td>2K=+2, 7O=−14, 2Cr=+12 → each +6</td></tr>
+        <tr><td>Na₂O₂ (peroxide)</td><td>O</td><td>−1</td><td>Exception to O=−2 rule</td></tr>
+        <tr><td>NaH (hydride)</td><td>H</td><td>−1</td><td>Exception to H=+1 rule</td></tr>
+        <tr><td>OF₂</td><td>O</td><td>+2</td><td>F more electronegative than O; O forced to +2</td></tr>
+        <tr><td>Fe₃O₄</td><td>Fe</td><td>+8/3 (mixed)</td><td>FeO·Fe₂O₃ — contains both Fe²⁺ and Fe³⁺</td></tr>
+        <tr><td>H₂SO₄</td><td>S</td><td>+6</td><td>2H=+2, 4O=−8, ∴S=+6</td></tr>
+        <tr><td>HNO₃</td><td>N</td><td>+5</td><td>H=+1, 3O=−6, ∴N=+5</td></tr>
+      </tbody>
+    </table>
+    <div class="alert alert-warn">⚠️ <strong>AHSEC Exam Alert:</strong> Fe₃O₄ oxidation state of Fe = +8/3 (fractional). This is a mixed oxide with Fe in +2 and +3 states. Don't round off!</div>
+  </div>
+
+  <!-- TIPS -->
+  <div class="section">
+    <div class="section-title">🏆 Topper Tips, Shortcuts & Common Mistakes</div>
+    <div class="tips-box">
+      <h4>✅ Step-by-Step Balancing by Oxidation Number Method</h4>
+      <ul>
+        <li><strong>Step 1:</strong> Identify elements whose ON changes. Write unbalanced equation.</li>
+        <li><strong>Step 2:</strong> Calculate change in ON per atom for each element.</li>
+        <li><strong>Step 3:</strong> Multiply to make total increase = total decrease (criss-cross method).</li>
+        <li><strong>Step 4:</strong> Balance rest by inspection (H₂O for O, then H for H).</li>
+        <li><strong>Step 5:</strong> Check charge balance (for ionic equations).</li>
+        <li><strong>Common mistake:</strong> Forgetting to multiply ON change by number of atoms involved (e.g., Cr₂O₇²⁻ has 2 Cr atoms → multiply by 2).</li>
+        <li><strong>Acidic medium:</strong> Use H⁺ and H₂O to balance. Basic medium: Use OH⁻ and H₂O.</li>
+        <li><strong>AHSEC favorite:</strong> KMnO₄ in acidic/basic medium, K₂Cr₂O₇ reactions, balancing by both methods</li>
+      </ul>
+    </div>
+    <div class="shortcuts-box">
+      <h4>⚡ Quick Identification Tricks</h4>
+      <div class="shortcut-item"><span class="shortcut-key">ON increases</span><span class="shortcut-desc">→ Oxidation → substance is reducing agent (it donates electrons)</span></div>
+      <div class="shortcut-item"><span class="shortcut-key">ON decreases</span><span class="shortcut-desc">→ Reduction → substance is oxidizing agent (it accepts electrons)</span></div>
+      <div class="shortcut-item"><span class="shortcut-key">Highest ON possible</span><span class="shortcut-desc">→ Can only be reduced (acts as oxidizer). Eg: MnO₄⁻ (Mn=+7, max for Mn)</span></div>
+      <div class="shortcut-item"><span class="shortcut-key">Lowest ON possible</span><span class="shortcut-desc">→ Can only be oxidized (acts as reducer). Eg: H₂S (S=−2, min for S)</span></div>
+      <div class="shortcut-item"><span class="shortcut-key">Intermediate ON</span><span class="shortcut-desc">→ Can undergo disproportionation (both oxidised and reduced)</span></div>
+    </div>
+  </div>
+
+  <!-- KMnO4 REACTIONS TABLE -->
+  <div class="section">
+    <div class="section-title">⚗️ KMnO₄ — Important Reactions (Very Common in AHSEC)</div>
+    <table class="chem-table">
+      <thead>
+        <tr><th>Medium</th><th>Change in Mn</th><th>Color Change</th><th>Electrons per Mn</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>Acidic (H₂SO₄)</td><td>Mn+7 → Mn+2 (MnSO₄)</td><td>Purple → Colorless</td><td>5e⁻ gained per Mn</td></tr>
+        <tr><td>Neutral/Weakly acidic</td><td>Mn+7 → Mn+4 (MnO₂)</td><td>Purple → Brown ppt</td><td>3e⁻ gained per Mn</td></tr>
+        <tr><td>Basic/Alkaline</td><td>Mn+7 → Mn+6 (MnO₄²⁻)</td><td>Purple → Dark Green</td><td>1e⁻ gained per Mn</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- Q&A SECTION -->
+  <div class="section">
+    <div class="section-title">📝 Questions & Answers</div>
+    <div class="qa-tabs">
+      <div class="qa-tab active-ncert" onclick="showQA('ncert4')">NCERT Q&A</div>
+      <div class="qa-tab" onclick="showQA('ahsec4')">AHSEC Board PYQs</div>
+      <div class="qa-tab" onclick="showQA('1mark4')">1–2 Mark Questions</div>
+    </div>
+
+    <div class="qa-list visible" id="ncert4">
+      <div class="qa-item ncert-q" onclick="toggleQA(this)">
+        <div class="qa-question"><span class="qa-num">Q8.1</span><div class="qa-q-text">Assign oxidation numbers to the bold element in each of the following species: (a) NaH₂PO₄ (b) NaHSO₄ (c) H₄P₂O₇ (d) K₂MnO₄ (e) CaO₂ (f) NaBH₄</div><span class="qa-marks">NCERT</span><span class="qa-toggle">▼</span></div>
+        <div class="qa-answer">
+          <div class="ans-label">Answer</div>
+          <div class="formula-block">(a) NaH₂PO₄: Na=+1, H=+1(×2)=+2, O=−2(×4)=−8
+   ON of P = 0−(+1+2−8) = +5 ∴ P = +5
+
+(b) NaHSO₄: Na=+1, H=+1, O=−2(×4)=−8
+   ON of S = 0−(+1+1−8) = +6 ∴ S = +6
+
+(c) H₄P₂O₇: H=+1(×4)=+4, O=−2(×7)=−14
+   2×ON(P) = 0−(+4−14) = 10 ∴ P = +5
+
+(d) K₂MnO₄: K=+1(×2)=+2, O=−2(×4)=−8
+   ON of Mn = 0−(+2−8) = +6 ∴ Mn = +6
+
+(e) CaO₂ (peroxide): Ca=+2, O₂²⁻ each O=−1 ∴ O = −1
+
+(f) NaBH₄: Na=+1, H=−1(×4) (in hydride, bonded to B)
+   ON of B = 0−(+1+(−4)) = +3 ∴ B = +3</div>
+        </div>
+      </div>
+
+      <div class="qa-item ncert-q" onclick="toggleQA(this)">
+        <div class="qa-question"><span class="qa-num">Q8.7</span><div class="qa-q-text">Balance the following redox reactions in acidic medium using ion-electron method:<br>MnO₄⁻(aq) + Fe²⁺(aq) → Mn²⁺(aq) + Fe³⁺(aq)</div><span class="qa-marks">5 Marks</span><span class="qa-toggle">▼</span></div>
+        <div class="qa-answer">
+          <div class="ans-label">Answer — Ion-Electron Method (Acidic Medium)</div>
+          <div class="formula-block">Step 1: Write half-reactions
+Oxidation: Fe²⁺ → Fe³⁺ + e⁻           ... (i)
+Reduction: MnO₄⁻ → Mn²⁺               ... (ii)
+
+Step 2: Balance reduction half-reaction
+MnO₄⁻ → Mn²⁺  (4O on left, add 4H₂O to right)
+MnO₄⁻ → Mn²⁺ + 4H₂O  (add 8H⁺ to left)
+MnO₄⁻ + 8H⁺ → Mn²⁺ + 4H₂O
+Balance charge: Left = −1+8 = +7; Right = +2
+Add 5e⁻ to left:
+MnO₄⁻ + 8H⁺ + 5e⁻ → Mn²⁺ + 4H₂O    ... (ii)'
+
+Step 3: Multiply to equalize electrons
+(i) × 5:  5Fe²⁺ → 5Fe³⁺ + 5e⁻
+(ii)':    MnO₄⁻ + 8H⁺ + 5e⁻ → Mn²⁺ + 4H₂O
+
+Step 4: Add and cancel electrons:
+MnO₄⁻ + 8H⁺ + 5Fe²⁺ → Mn²⁺ + 5Fe³⁺ + 4H₂O ✓</div>
+          <div class="alert alert-info">⚡ Verify: Left charge = −1+8+10 = +17. Right charge = +2+15 = +17 ✓</div>
+        </div>
+      </div>
+
+      <div class="qa-item ncert-q" onclick="toggleQA(this)">
+        <div class="qa-question"><span class="qa-num">Q8.10</span><div class="qa-q-text">Identify which of the following are oxidation-reduction reactions and which are not. For those which are redox, identify the oxidizing and reducing agents:<br>(a) Pb₃O₄ + 8HCl → 3PbCl₂ + Cl₂ + 4H₂O<br>(b) 2Na + 2H₂O → 2NaOH + H₂</div><span class="qa-marks">4 Marks</span><span class="qa-toggle">▼</span></div>
+        <div class="qa-answer">
+          <div class="ans-label">Answer</div>
+          <p><strong>(a) Pb₃O₄ + 8HCl → 3PbCl₂ + Cl₂ + 4H₂O</strong></p>
+          <div class="formula-block">Pb: Pb₃O₄ has Pb(+4) and Pb(+2). In PbCl₂, Pb=+2.
+Pb+4 → Pb+2 (gain 2e⁻, reduction)
+
+Cl: HCl has Cl=−1. In Cl₂, Cl=0. 
+Cl−1 → Cl0 (lose 1e⁻, oxidation)
+
+∴ This IS a REDOX reaction (disproportionation partially)
+Oxidizing agent: Pb₃O₄ (Pb+4 gets reduced)
+Reducing agent: HCl (Cl− gets oxidized)</div>
+          <p><strong>(b) 2Na + 2H₂O → 2NaOH + H₂</strong></p>
+          <div class="formula-block">Na: 0 → +1 (oxidation) — Reducing agent
+H: H₂O has H=+1. In H₂, H=0 (reduction) — Oxidizing agent
+∴ This IS a REDOX reaction
+Oxidizing agent: H₂O | Reducing agent: Na</div>
+        </div>
+      </div>
+
+      <div class="qa-item ncert-q" onclick="toggleQA(this)">
+        <div class="qa-question"><span class="qa-num">Q8.18</span><div class="qa-q-text">Fluorine reacts with ice and results in the change: H₂O(s) + F₂(g) → HF(g) + HOF(g). Justify that this reaction is a redox reaction.</div><span class="qa-marks">3 Marks</span><span class="qa-toggle">▼</span></div>
+        <div class="qa-answer">
+          <div class="ans-label">Answer</div>
+          <div class="formula-block">H₂O + F₂ → HF + HOF
+
+In H₂O: O = −2, H = +1
+In HF: H = +1, F = −1 (F: 0 → −1, REDUCTION)
+In HOF: H = +1, O = −2, F = +1... 
+Wait — let's check O in HOF:
+H = +1, F = +1 (since F is always -1? No — F is always −1)
+Actually: F = −1, H = +1, so O = +1 − (−1) − (+1) = wrong
+HOF: H=+1, F=−1, → O = 0 (O: −2 → 0, OXIDATION!)
+
+So: F₂ (F: 0 → −1) undergoes REDUCTION
+    O in H₂O (O: −2 → 0) undergoes OXIDATION
+∴ It is a REDOX reaction.
+Oxidizing agent: F₂ | Reducing agent: H₂O</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="qa-list" id="ahsec4">
+      <div class="alert alert-info" style="margin-bottom:16px">📋 AHSEC Redox Reactions Questions (2016–2024)</div>
+
+      <div class="qa-item ahsec-q" onclick="toggleQA(this)">
+        <div class="qa-question"><span class="qa-num">AHSEC 2024</span><div class="qa-q-text">Balance the following equation by oxidation number method: K₂Cr₂O₇ + HCl → KCl + CrCl₃ + Cl₂ + H₂O</div><span class="qa-marks">5 Marks</span><span class="qa-toggle">▼</span></div>
+        <div class="qa-answer">
+          <div class="ans-label">Answer — Oxidation Number Method</div>
+          <div class="formula-block">Step 1: Assign ON
+Cr in K₂Cr₂O₇: +6 | Cr in CrCl₃: +3 (↓3, reduction)
+Cl in HCl: −1 | Cl in Cl₂: 0 (↑1, oxidation)
+
+Step 2: Balance electron change
+Per Cr: ↓3, and there are 2 Cr atoms → total decrease = 6
+Per Cl: ↑1, need 6 Cl for total increase = 6 → 6HCl oxidized
+
+Step 3: Write partial balance
+K₂Cr₂O₇ + 6HCl(oxidized) → 2CrCl₃ + 3Cl₂
+
+Step 4: Balance remaining atoms
+K₂Cr₂O₇ + 14HCl → 2KCl + 2CrCl₃ + 3Cl₂ + 7H₂O
+
+Verification:
+Left: K=2✓ Cr=2✓ O=7✓ H=14✓ Cl=(14)✓
+Right: K=2 Cr=2 Cl=6+6+6=18... 
+Let me recount: 2KCl=2Cl, 2CrCl₃=6Cl, 3Cl₂=6Cl → 14Cl ✓</div>
+        </div>
+      </div>
+
+      <div class="qa-item ahsec-q" onclick="toggleQA(this)">
+        <div class="qa-question"><span class="qa-num">AHSEC 2023</span><div class="qa-q-text">What is disproportionation reaction? Give two examples. Which of the following cannot undergo disproportionation: Cl₂, ClO₃⁻, Cl⁻, and why?</div><span class="qa-marks">4 Marks</span><span class="qa-toggle">▼</span></div>
+        <div class="qa-answer">
+          <div class="ans-label">Answer</div>
+          <p><strong>Disproportionation:</strong> A redox reaction in which the same element is simultaneously oxidized and reduced. The element must be in an intermediate oxidation state.</p>
+          <div class="formula-block">Example 1: Cl₂ + 2NaOH → NaCl + NaOCl + H₂O
+  Cl: 0 → −1 (reduction) AND 0 → +1 (oxidation)
+
+Example 2: H₂O₂ → H₂O + ½O₂
+  O: −1 → −2 (reduction) AND −1 → 0 (oxidation)</div>
+          <p><strong>Cannot undergo disproportionation:</strong> <strong>Cl⁻</strong> — because Cl is in its lowest oxidation state (−1) and cannot be further reduced. It can only be oxidized (not disproportionation).</p>
+          <p>Also <strong>ClO₃⁻</strong> — Cl is +5. Can be reduced (but its highest state is +7, so could be oxidized too — actually ClO₃⁻ can disproportionate). Cl⁻ at −1 is definitely unable.</p>
+        </div>
+      </div>
+
+      <div class="qa-item ahsec-q" onclick="toggleQA(this)">
+        <div class="qa-question"><span class="qa-num">AHSEC 2022</span><div class="qa-q-text">Balance the following redox equation in acidic medium by ion-electron method: Cr₂O₇²⁻ + SO₃²⁻ → Cr³⁺ + SO₄²⁻</div><span class="qa-marks">5 Marks</span><span class="qa-toggle">▼</span></div>
+        <div class="qa-answer">
+          <div class="ans-label">Answer</div>
+          <div class="formula-block">Step 1: Half-reactions
+Reduction: Cr₂O₇²⁻ → Cr³⁺
+Oxidation:  SO₃²⁻ → SO₄²⁻
+
+Step 2: Balance reduction half-reaction (acidic)
+Cr₂O₇²⁻ → 2Cr³⁺ (balance Cr)
+Cr₂O₇²⁻ → 2Cr³⁺ + 7H₂O (7O on left → 7H₂O)
+Cr₂O₇²⁻ + 14H⁺ → 2Cr³⁺ + 7H₂O (14H⁺ for 14H)
+Charge: −2+14 = +12 left; +6 right → add 6e⁻
+Cr₂O₇²⁻ + 14H⁺ + 6e⁻ → 2Cr³⁺ + 7H₂O  ...(i)
+
+Step 3: Balance oxidation half-reaction
+SO₃²⁻ → SO₄²⁻ + (need 1O, add H₂O left)
+SO₃²⁻ + H₂O → SO₄²⁻ + 2H⁺ (balance H)
+Charge: −2 left; −2+2 = 0 wait, check:
+Left: −2+0 = −2; Right: −2+2 = 0 → add 2e⁻ right
+SO₃²⁻ + H₂O → SO₄²⁻ + 2H⁺ + 2e⁻  ...(ii)
+
+Step 4: Equalize electrons: (ii)×3
+3SO₃²⁻ + 3H₂O → 3SO₄²⁻ + 6H⁺ + 6e⁻  ...(ii)'
+
+Step 5: Add (i) and (ii)':
+Cr₂O₇²⁻ + 14H⁺ + 3SO₃²⁻ + 3H₂O → 2Cr³⁺ + 7H₂O + 3SO₄²⁻ + 6H⁺
+
+Simplify (cancel 6H⁺ and 3H₂O):
+Cr₂O₇²⁻ + 8H⁺ + 3SO₃²⁻ → 2Cr³⁺ + 4H₂O + 3SO₄²⁻ ✓</div>
+        </div>
+      </div>
+
+      <div class="qa-item ahsec-q" onclick="toggleQA(this)">
+        <div class="qa-question"><span class="qa-num">AHSEC 2019</span><div class="qa-q-text">What are oxidizing and reducing agents? Identify the oxidizing agent, reducing agent, substance oxidized, and substance reduced in the reaction: 2F₂ + 2H₂O → 4HF + O₂</div><span class="qa-marks">4 Marks</span><span class="qa-toggle">▼</span></div>
+        <div class="qa-answer">
+          <div class="ans-label">Answer</div>
+          <p><strong>Oxidizing Agent:</strong> A substance that accepts electrons and gets reduced itself (causes oxidation of other substances). ON decreases.</p>
+          <p><strong>Reducing Agent:</strong> A substance that donates electrons and gets oxidized itself (causes reduction of other substances). ON increases.</p>
+          <div class="formula-block">2F₂ + 2H₂O → 4HF + O₂
+
+Assign ON:
+F in F₂ = 0 → in HF = −1 (decrease, REDUCTION)
+O in H₂O = −2 → in O₂ = 0 (increase, OXIDATION)
+H remains +1 throughout
+
+Substance oxidized: H₂O (O: −2 → 0)
+Substance reduced: F₂ (F: 0 → −1)
+
+Reducing agent: H₂O (it oxidizes itself, reduces F₂)
+Oxidizing agent: F₂ (it reduces itself, oxidizes H₂O)</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="qa-list" id="1mark4">
+      <div class="qa-item mark1-q" onclick="toggleQA(this)">
+        <div class="qa-question"><span class="qa-num">Q1</span><div class="qa-q-text">Find the oxidation number of Cr in CrO₄²⁻ and Cr₂O₇²⁻.</div><span class="qa-marks">1 Mark</span><span class="qa-toggle">▼</span></div>
+        <div class="qa-answer">
+          <div class="formula-block">CrO₄²⁻: Cr + 4(−2) = −2 → Cr = +6
+Cr₂O₇²⁻: 2Cr + 7(−2) = −2 → 2Cr = +12 → Cr = +6
+Both Cr = +6 (that's why they are both oxidizing agents!)</div>
+        </div>
+      </div>
+      <div class="qa-item mark1-q" onclick="toggleQA(this)">
+        <div class="qa-question"><span class="qa-num">Q2</span><div class="qa-q-text">What is the oxidation number of Fe in Fe₃O₄?</div><span class="qa-marks">1 Mark</span><span class="qa-toggle">▼</span></div>
+        <div class="qa-answer"><div class="formula-block">Fe₃O₄ + 4(−2) = 0 → 3Fe = +8 → Fe = +8/3
+Fe₃O₄ is a mixed oxide: FeO·Fe₂O₃
+Contains Fe²⁺ and Fe³⁺ in 1:2 ratio
+Average ON = +8/3 ≈ +2.67</div></div>
+      </div>
+      <div class="qa-item mark1-q" onclick="toggleQA(this)">
+        <div class="qa-question"><span class="qa-num">Q3</span><div class="qa-q-text">Give one example each of: (i) displacement redox reaction (ii) disproportionation reaction</div><span class="qa-marks">2 Marks</span><span class="qa-toggle">▼</span></div>
+        <div class="qa-answer">
+          <ul>
+            <li><strong>(i) Displacement redox:</strong> Zn + CuSO₄ → ZnSO₄ + Cu (Zn: 0→+2, Cu: +2→0)</li>
+            <li><strong>(ii) Disproportionation:</strong> Cl₂ + 2NaOH → NaCl + NaOCl + H₂O (Cl: 0→−1 and 0→+1)</li>
+          </ul>
+        </div>
+      </div>
+      <div class="qa-item mark1-q" onclick="toggleQA(this)">
+        <div class="qa-question"><span class="qa-num">Q4</span><div class="qa-q-text">Why is KMnO₄ considered a strong oxidizing agent in acidic medium but weaker in alkaline medium?</div><span class="qa-marks">2 Marks</span><span class="qa-toggle">▼</span></div>
+        <div class="qa-answer"><p>In <strong>acidic medium</strong>, Mn goes from +7 to +2 (change of 5 electrons per Mn atom). This large electron gain makes it a very strong oxidizing agent.</p><p>In <strong>alkaline medium</strong>, Mn goes from +7 to +6 (change of only 1 electron per Mn). This smaller gain makes it a weaker oxidizing agent. The medium controls the extent of reduction.</p></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+</main>
+
+<script>
+// Chapter navigation
+function showChapter(idx) {
+  document.querySelectorAll('.chapter-panel').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.nav-tab').forEach(t => t.classList.remove('active'));
+  document.getElementById('panel-' + idx).classList.add('active');
+  document.querySelectorAll('.nav-tab')[idx].classList.add('active');
+}
+
+// Q&A tab switching
+function showQA(id) {
+  // Find parent section
+  const target = document.getElementById(id);
+  if (!target) return;
+  const section = target.closest('.section');
+  
+  // Hide all qa-lists in this section
+  section.querySelectorAll('.qa-list').forEach(l => l.classList.remove('visible'));
+  
+  // Show target
+  target.classList.add('visible');
+  
+  // Update tab styles
+  const tabs = section.querySelectorAll('.qa-tab');
+  tabs.forEach(t => {
+    t.classList.remove('active-ncert', 'active-ahsec', 'active-1mark');
+  });
+  
+  // Set active class on clicked tab
+  const idx = ['ncert1','ahsec1','1mark1','ncert2','ahsec2','1mark2','ncert3','ahsec3','1mark3','ncert4','ahsec4','1mark4'].indexOf(id);
+  const tabIdx = idx % 3;
+  const classes = ['active-ncert', 'active-ahsec', 'active-1mark'];
+  if (tabs[tabIdx]) tabs[tabIdx].classList.add(classes[tabIdx]);
+}
+
+// Q&A accordion
+function toggleQA(el) {
+  el.classList.toggle('open');
+}
+
+// Initialize first tabs as active
+document.addEventListener('DOMContentLoaded', () => {
+  document.querySelectorAll('.qa-tab:first-child').forEach(tab => {
+    tab.classList.add('active-ncert');
+  });
+});
+</script>
+</body>
+</html>
